@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumina Life Architect</title>
+<style>
+:root{--bg:#f5f0e8;--card:#fbf8f3;--line:#e4dbcd;--ink:#3a322b;--soft:#7a6a5c;--mute:#9a8573;--acc:#7d6553;--acc2:#b9a189;--ok:#6f8b6a;--warn:#b8873f;--bad:#a5574b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"SF Mono",Menlo,"Courier New",monospace;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 20px 40px}
+.serif{font-family:"Iowan Old Style",Palatino,Georgia,serif}
+h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1}
+h1 i{color:var(--acc)}
+h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:400;font-size:22px;margin-bottom:6px}
+h3{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);font-weight:400;margin:18px 0 8px}
+.k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.sub{color:var(--soft);margin-top:6px;max-width:760px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 16px}
+.tab{border:1px solid var(--line);background:#fff8;border-radius:20px;padding:7px 14px;cursor:pointer;color:var(--soft);font:inherit}
+.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g7{grid-template-columns:repeat(7,minmax(0,1fr))}
+label{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;letter-spacing:.05em}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+textarea{min-height:120px}
+button{font:inherit;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;background:var(--acc);color:#fff}
+button.s{background:#fff;color:var(--acc);border:1px solid var(--line)}
+button.x{background:transparent;color:var(--bad);padding:4px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.goal{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff9;margin-bottom:10px}
+.goalgrid{display:grid;gap:8px;grid-template-columns:2fr 1fr 1fr 1fr .8fr .8fr auto;align-items:end}
+@media(max-width:820px){.goalgrid{grid-template-columns:1fr 1fr}.g7{grid-template-columns:repeat(4,1fr)}}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;background:#fff;border:1px solid var(--line);color:var(--soft)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;color:#fff;font-size:12px}
+.b-ok{background:var(--ok)}.b-warn{background:var(--warn)}.b-bad{background:var(--bad)}
+.bar{height:9px;border-radius:9px;background:#ece4d8;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.bar.over>div{background:linear-gradient(90deg,#d29a8f,var(--bad))}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;color:var(--mute);font-weight:400;letter-spacing:.08em}
+.big{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:40px;line-height:1}
+.note{font-size:12px;color:var(--soft)}
+.block{display:flex;gap:10px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);margin-bottom:6px}
+.block .t{min-width:96px;color:var(--mute)}
+.ph{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;margin:2px 4px 2px 0;background:#efe7db}
+.hide{display:none}
+.mvd{background:linear-gradient(140deg,#f5f0e8,#ece4d8)}
+.foot{margin-top:24px;font-size:11px;color:var(--mute)}
+</style></head><body><div class="wrap">
+
+<div class="k">Lumina · Life Architect</div>
+<h1>Design the life you <i>actually</i> have time for.</h1>
+<p class="sub">Add your time, budget and goals. The planner checks if it's realistic, finds conflicts, builds your year, month, week and day, and adjusts when life happens.</p>
+
+<div class="tabs" id="tabs"></div>
+
+<!-- SETUP -->
+<section id="t-setup">
+ <div class="card">
+  <h2>1 · Your real week</h2>
+  <p class="note">Hours you can honestly give to your goals each day, after work, sleep and commitments.</p>
+  <div class="grid g7" id="hours" style="margin-top:12px"></div>
+  <div class="grid g3" style="margin-top:14px">
+   <div><label>Day starts at</label><input type="time" id="start" value="08:00"></div>
+   <div><label>Best energy</label><select id="peak"><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option></select></div>
+   <div><label>Monthly budget for goals</label><input type="number" id="budget" min="0" step="10" value="0"></div>
+   <div><label>Currency</label><input id="cur" value="$" maxlength="4"></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>2 · Your goals</h2>
+  <p class="note">Total hours = your honest estimate of the work needed. Priority 1 is the most important.</p>
+  <div id="goals" style="margin-top:12px"></div>
+  <div class="row"><button id="addGoal">+ Add goal</button><button class="s" id="example">Load an example</button><button class="s" id="reset">Clear everything</button></div>
+ </div>
+ <div class="row"><button id="build">Build my plan →</button><span class="note" id="saved"></span></div>
+</section>
+
+<!-- REALITY -->
+<section id="t-reality" class="hide"></section>
+<!-- PLAN -->
+<section id="t-plan" class="hide"></section>
+<!-- TODAY -->
+<section id="t-today" class="hide"></section>
+<!-- TRACK -->
+<section id="t-track" class="hide"></section>
+<!-- INSIGHTS -->
+<section id="t-insights" class="hide"></section>
+<!-- EXPORT -->
+<section id="t-export" class="hide">
+ <div class="card">
+  <h2>Copy to Notion</h2>
+  <p class="note">Tap copy, then paste into any Notion page. Headings, lists and checkboxes keep their format.</p>
+  <textarea id="md" readonly></textarea>
+  <div class="row" style="margin-top:8px"><button id="copyMd">Copy plan</button><span class="note" id="copied"></span></div>
+ </div>
+ <div class="card">
+  <h2>Backup</h2>
+  <p class="note">Your data stays on this device only. Keep a backup: copy the code below and paste it back here on any device to restore.</p>
+  <textarea id="backup"></textarea>
+  <div class="row" style="margin-top:8px"><button id="copyBk">Copy backup</button><button class="s" id="restore">Restore from code</button><span class="note" id="bkmsg"></span></div>
+ </div>
+</section>
+
+<p class="foot">Your plan is saved privately in this browser on this device. Estimates are based on the numbers you enter.</p>
+</div>
+
+<script>
+(function(){
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const AREAS=["Career","Money","Health","Mind","Relationships","Home","Learning","Joy & Travel"];
+const TABS=[["setup","Setup"],["reality","Reality check"],["plan","Plan"],["today","Today"],["track","Track"],["insights","Insights"],["export","Copy & backup"]];
+const KEY="lumina-life-architect-v1";
+const DAY=864e5, WEEK=7*DAY;
+let S=load();
+let mvd=false;
+
+function blank(){return{hours:[2,1.5,1.5,1.5,1.5,1,3],start:"08:00",peak:"morning",budget:0,cur:"$",goals:[],logs:{}}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.goals)return s}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));msg("saved","Saved on this device")}catch(e){msg("saved","Could not save in this browser. Use Copy & backup.")}}
+function msg(id,t){const el=document.getElementById(id);if(el){el.textContent=t;setTimeout(()=>{if(el.textContent===t)el.textContent=""},2500)}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const r1=n=>Math.round(n*10)/10;
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const fmtM=d=>d.toLocaleDateString("en-GB",{month:"short",year:"numeric"});
+const uid=()=>Math.random().toString(36).slice(2,9);
+function weekKey(d){const t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.getDate()-t.getDay());return t.toISOString().slice(0,10)}
+function hm(h){const m=Math.round(h*60);if(m<60)return m+" min";const hh=Math.floor(m/60),mm=m%60;return hh+" h"+(mm?" "+mm+" min":"")}
+
+/* ---------- tabs ---------- */
+function drawTabs(){ $("tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab" data-t="${k}">${l}</button>`).join("");
+ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.t));}
+function show(t){TABS.forEach(([k])=>$("t-"+k).classList.toggle("hide",k!==t));
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+ if(t!=="setup"&&t!=="export"&&!goals().length){$("t-"+t).innerHTML='<div class="card"><h2>Start with Setup</h2><p class="note">Add your weekly hours and at least one goal with a name, deadline and hours, then tap Build my plan.</p></div>';return}
+ ({reality:drawReality,plan:drawPlan,today:drawToday,track:drawTrack,insights:drawInsights,export:drawExport}[t]||(()=>{}))();}
+
+/* ---------- setup ---------- */
+function drawSetup(){
+ $("hours").innerHTML=DAYS.map((d,i)=>`<div><label>${d}</label><input type="number" min="0" max="16" step="0.5" data-h="${i}" value="${S.hours[i]}"></div>`).join("");
+ $("start").value=S.start;$("peak").value=S.peak;$("budget").value=S.budget;$("cur").value=S.cur;
+ drawGoals();}
+function drawGoals(){
+ $("goals").innerHTML=S.goals.map(g=>`<div class="goal" data-id="${g.id}"><div class="goalgrid">
+  <div><label>Goal</label><input data-f="name" value="${esc(g.name)}" placeholder="e.g. Launch my online shop"></div>
+  <div><label>Life area</label><select data-f="area">${AREAS.map(a=>`<option${a===g.area?" selected":""}>${a}</option>`).join("")}</select></div>
+  <div><label>Deadline</label><input type="date" data-f="deadline" value="${g.deadline}"></div>
+  <div><label>Total hours</label><input type="number" min="1" data-f="hours" value="${g.hours}"></div>
+  <div><label>Cost</label><input type="number" min="0" data-f="cost" value="${g.cost}"></div>
+  <div><label>Priority</label><select data-f="priority">${[1,2,3].map(p=>`<option${+g.priority===p?" selected":""}>${p}</option>`).join("")}</select></div>
+  <div><button class="x" data-del="${g.id}" title="Remove">✕</button></div></div></div>`).join("")||'<p class="note">No goals yet. Add your first one.</p>';
+ document.querySelectorAll(".goal input,.goal select").forEach(el=>el.onchange=e=>{const id=e.target.closest(".goal").dataset.id;const g=S.goals.find(x=>x.id===id);const f=e.target.dataset.f;g[f]=(f==="hours"||f==="cost"||f==="priority")?+e.target.value:e.target.value;save()});
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.goals=S.goals.filter(g=>g.id!==b.dataset.del);save();drawGoals()});}
+function readSetup(){
+ document.querySelectorAll("[data-h]").forEach(el=>S.hours[+el.dataset.h]=Math.max(0,+el.value||0));
+ S.start=$("start").value||"08:00";S.peak=$("peak").value;S.budget=Math.max(0,+$("budget").value||0);S.cur=$("cur").value||"$";save();}
+
+/* ---------- engine ---------- */
+const weekCap=()=>S.hours.reduce((a,b)=>a+b,0);
+function done(g,before){const cw=weekKey(new Date());let t=0;for(const w in S.logs){if(before&&w>=cw)continue;t+=+(S.logs[w][g.id]||0)}return t}
+function valid(g){return g.name&&g.deadline&&+g.hours>0}
+function stats(g){
+ const t=today0(),dl=new Date(g.deadline+"T00:00:00");
+ const weeks=Math.max(1,(dl-t)/WEEK),months=Math.max(1,weeks/4.345);
+ const dn=done(g),db=done(g,true),rem=Math.max(0,g.hours-dn),remB=Math.max(0,g.hours-db);
+ return{dl,weeks,months,done:dn,rem,remB,req:remB/weeks,next:rem/Math.max(1,weeks-1),costM:(+g.cost||0)/months,pct:Math.min(100,dn/g.hours*100),past:dl<t};}
+function goals(){return S.goals.filter(valid).map(g=>Object.assign({},g,{s:stats(g)})).sort((a,b)=>a.priority-b.priority||a.s.dl-b.s.dl)}
+function reality(){
+ const G=goals(),cap=weekCap(),use=cap*0.85;
+ const need=G.reduce((a,g)=>a+g.s.req,0),load=cap?need/cap:9;
+ const costM=G.reduce((a,g)=>a+g.s.costM,0);
+ let verdict,cls;
+ if(load<=0.7){verdict="Realistic";cls="ok"}else if(load<=0.9){verdict="Tight but doable";cls="warn"}else if(load<=1.15){verdict="Overloaded";cls="bad"}else{verdict="Not realistic yet";cls="bad"}
+ // allocate usable capacity by priority, suggest fixes
+ let left=use;const fixes=[];
+ G.forEach(g=>{const give=Math.min(g.s.req,left);left-=give;g.alloc=give;
+  if(g.s.remB>0&&give<g.s.req-0.01){
+   const share=Math.max(give,use*0.15);
+   const nd=new Date(today0().getTime()+(g.s.remB/share)*WEEK);
+   const scope=Math.floor(give*g.s.weeks+done(g,true));
+   fixes.push({g,nd,scope,give});}});
+ const budgetOver=S.budget>0?costM>S.budget:costM>0;
+ return{G,cap,use,need,load,verdict,cls,costM,budgetOver,fixes};}
+function conflicts(){
+ const G=goals(),cap=weekCap()*4.345,out=[];const t=today0();
+ for(let i=0;i<12;i++){
+  const ms=new Date(t.getFullYear(),t.getMonth()+i,1),me=new Date(t.getFullYear(),t.getMonth()+i+1,0);
+  const act=G.filter(g=>g.s.dl>=ms&&g.s.rem>0);
+  const hrs=act.reduce((a,g)=>a+g.s.req*4.345,0);
+  const cost=act.reduce((a,g)=>a+g.s.costM,0);
+  out.push({ms,me,act,hrs,cost,over:hrs>cap,busy:act.length>3,money:S.budget>0&&cost>S.budget});}
+ return{months:out,cap};}
+function phases(g){
+ const t=today0(),span=Math.max(DAY*7,g.s.dl-t);
+ const P=[["Foundation",.2,"Research, set up, first small wins"],["Build",.4,"Steady weekly work on the core"],["Push",.25,"Hardest part, protect your best hours"],["Finish",.15,"Polish, review, celebrate"]];
+ let a=0;return P.map(([n,w,d])=>{const st=new Date(t.getTime()+span*a);a+=w;const en=new Date(t.getTime()+span*a);return{n,d,st,en,h:r1(g.hours*w)}});}
+function weekPlan(){
+ const R=reality(),days=S.hours.map(h=>({cap:h,items:[]}));
+ R.G.forEach(g=>{let need=g.alloc||0;if(need<=0)return;
+  const total=S.hours.reduce((a,b)=>a+b,0)||1;
+  let carry=0;const order=days.map((d,i)=>i).sort((a,b)=>S.hours[b]-S.hours[a]);
+  days.forEach((d,i)=>{let part=need*(S.hours[i]/total);part=Math.min(part,d.cap-d.items.reduce((a,x)=>a+x.h,0));if(part>=0.25){d.items.push({g,h:r1(part)})}else carry+=Math.max(0,part)});
+  if(carry>=0.1){for(const i of order){const d=days[i];const free=d.cap-d.items.reduce((a,x)=>a+x.h,0);if(free>=carry){const ex=d.items.find(x=>x.g.id===g.id);if(ex)ex.h=r1(ex.h+carry);else d.items.push({g,h:r1(carry)});break}}}});
+ return days;}
+function toMin(s){const[a,b]=s.split(":").map(Number);return a*60+b}
+function clock(m){m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;const ap=h<12?"AM":"PM";const hh=h%12||12;return hh+":"+String(mm).padStart(2,"0")+" "+ap}
+function daySchedule(dayIdx,mini){
+ const wp=weekPlan()[dayIdx];let items=wp.items.slice();
+ if(mini){const top=items[0]||null;items=top?[{g:top.g,h:.33}]:[]}
+ const off={morning:0,afternoon:240,evening:480}[S.peak];
+ let m=toMin(S.start)+off;const blocks=[];
+ items.forEach(it=>{let left=Math.round(it.h*60);
+  while(left>0){let len=Math.min(90,left);if(left-len>0&&left-len<20)len=left;blocks.push({s:m,e:m+len,g:it.g,phase:curPhase(it.g)});m+=len;left-=len;blocks.push({s:m,e:m+10,brk:true});m+=10}});
+ if(blocks.length&&blocks[blocks.length-1].brk)blocks.pop();
+ return blocks;}
+function curPhase(g){const t=today0();const p=phases(g).find(p=>t<=p.en)||phases(g)[3];return p}
+function history(g,n){const keys=Object.keys(S.logs).sort().slice(-n);return keys.map(k=>+(S.logs[k][g.id]||0))}
+
+/* ---------- views ---------- */
+function drawReality(){
+ const R=reality(),C=conflicts();
+ const pct=Math.min(150,Math.round(R.load*100));
+ let h=`<div class="card"><div class="row" style="justify-content:space-between"><div><div class="k">Reality check</div><h2>Your goals need <b>${hm(R.need)}</b> a week. You have <b>${hm(R.cap)}</b>.</h2></div><span class="badge b-${R.cls}">${R.verdict}</span></div>
+ <div class="bar ${R.load>1?"over":""}" style="margin:10px 0"><div style="width:${Math.min(100,pct)}%"></div></div><p class="note">${pct}% of your free time. A healthy plan stays under 70–80% so life has room to happen.</p></div>`;
+ h+=`<div class="card"><h3>Goal by goal</h3><table><tr><th>Goal</th><th>Deadline</th><th>Left</th><th>Needs per week</th><th>Cost / month</th></tr>`+
+  R.G.map(g=>`<tr><td>${esc(g.name)} <span class="pill">P${g.priority}</span></td><td>${g.s.past?'<span class="bad">Passed</span>':fmt(g.s.dl)}</td><td>${hm(g.s.rem)}</td><td>${hm(g.s.req)}</td><td>${S.cur}${Math.round(g.s.costM)}</td></tr>`).join("")+`</table>`;
+ h+=`<p class="note" style="margin-top:8px">Budget: goals cost about <b>${S.cur}${Math.round(R.costM)}</b> a month${S.budget?` of your <b>${S.cur}${S.budget}</b>`:""}. ${R.budgetOver?'<span class="bad">Over budget: spread purchases out or choose a cheaper path for one goal.</span>':'<span class="ok">Within budget.</span>'}</p></div>`;
+ if(R.fixes.length){h+=`<div class="card"><h3>How to make it realistic</h3>`+R.fixes.map(f=>`<div class="block"><div class="t">${esc(f.g.name)}</div><div>Doesn't fit at the current pace. Choose one:<br>• Move the deadline to <b>${fmt(f.nd)}</b>, or<br>${f.scope>=f.g.hours*0.2?`• Cut the scope to about <b>${f.scope} hours</b>, or<br>`:""}• Pause it and start after a higher priority goal is done.</div></div>`).join("")+`</div>`}
+ else h+=`<div class="card"><h3>Good news</h3><p>Every goal fits inside your real week with a buffer. Keep it that way: add new goals only when one is finished.</p></div>`;
+ const bad=C.months.filter(m=>m.over||m.busy||m.money);
+ h+=`<div class="card"><h3>Goal conflict detector</h3>`+(bad.length?bad.map(m=>`<div class="block"><div class="t">${fmtM(m.ms)}</div><div>${m.over?`<span class="bad">Time clash:</span> ${m.act.map(g=>esc(g.name)).join(", ")} need ${hm(m.hrs/4.345)} a week together.<br>`:""}${m.busy?`<span class="warn">Too many active goals:</span> ${m.act.length} at once. Focus usually breaks after 3.<br>`:""}${m.money?`<span class="warn">Money clash:</span> about ${S.cur}${Math.round(m.cost)} needed this month.`:""}</div></div>`).join(""):'<p class="ok">No conflicts found in the next 12 months.</p>')+`</div>`;
+ $("t-reality").innerHTML=h;}
+function drawPlan(){
+ const R=reality(),C=conflicts(),wp=weekPlan();
+ let h=`<div class="card"><div class="k">Year plan</div><h2>Your next 12 months</h2><table><tr><th>Month</th><th>Focus</th><th>Hours / week</th></tr>`+
+  C.months.map(m=>`<tr><td>${fmtM(m.ms)}</td><td>${m.act.length?m.act.map(g=>{const p=phases(g).find(p=>p.en>=m.ms&&p.st<=m.me);return `<span class="ph">${esc(g.name)} · ${p?p.n:"Finish"}</span>`}).join(""):'<span class="note">Free month. Rest or start something new.</span>'}</td><td>${hm(m.hrs/4.345)}</td></tr>`).join("")+`</table></div>`;
+ h+=`<div class="card"><div class="k">Milestones</div><h2>Every big goal, in 4 stages</h2>`+R.G.map(g=>`<h3>${esc(g.name)}</h3><table><tr><th>Stage</th><th>Dates</th><th>Hours</th><th>What it means</th></tr>`+phases(g).map(p=>`<tr><td>${p.n}</td><td>${fmt(p.st)} → ${fmt(p.en)}</td><td>${hm(p.h)}</td><td class="note">${p.d}</td></tr>`).join("")+`</table>`).join("")+`</div>`;
+ const t=today0();const me=new Date(t.getFullYear(),t.getMonth()+1,0);const daysLeft=Math.round((me-t)/DAY)+1;
+ h+=`<div class="card"><div class="k">This month</div><h2>${t.toLocaleDateString("en-GB",{month:"long"})}: ${daysLeft} days left</h2><ul style="margin-left:18px">`+R.G.filter(g=>g.s.rem>0).map(g=>`<li><b>${esc(g.name)}</b>: ${curPhase(g).n} stage, about ${hm((g.alloc||0)*daysLeft/7)} this month.</li>`).join("")+`</ul></div>`;
+ h+=`<div class="card"><div class="k">This week</div><h2>Hours spread across your real days</h2><div class="grid g7" style="margin-top:10px">`+wp.map((d,i)=>`<div class="goal"><b>${DAYS[i]}</b><div class="note">${hm(d.cap)} free</div>${d.items.map(it=>`<div style="margin-top:6px">${esc(it.g.name)}<br><span class="note">${hm(it.h)}</span></div>`).join("")||'<div class="note" style="margin-top:6px">Rest</div>'}</div>`).join("")+`</div></div>`;
+ $("t-plan").innerHTML=h;}
+function drawToday(){
+ const d=new Date().getDay(),bl=daySchedule(d,mvd);
+ let h=`<div class="card ${mvd?"mvd":""}"><div class="row" style="justify-content:space-between"><div><div class="k">${mvd?"Minimum viable day":"Today"} · ${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</div><h2>${mvd?"Hard day? Do just this.":"Your day, block by block"}</h2></div><button class="${mvd?"":"s"}" id="mvdBtn">${mvd?"Back to full plan":"Hard day? Switch to minimum"}</button></div>`;
+ if(!bl.length)h+=`<p class="note" style="margin-top:10px">No goal time today. Rest is part of the plan.</p>`;
+ else h+=`<div style="margin-top:12px">`+bl.map(b=>b.brk?`<div class="block" style="background:transparent"><div class="t">${clock(b.s)}</div><div class="note">10 min break: water, stretch</div></div>`:`<div class="block"><div class="t">${clock(b.s)}–${clock(b.e)}</div><div><b>${esc(b.g.name)}</b><br><span class="note">${b.phase.n} stage · ${b.phase.d}</span></div></div>`).join("")+`</div>`;
+ if(mvd)h+=`<h3>Also on a minimum day</h3><div class="block"><div class="t">2 min</div><div>Write tomorrow's one priority.</div></div><div class="block"><div class="t">10 min</div><div>One thing for your body: walk, stretch or an early night.</div></div><p class="note">A small step keeps the streak alive. The plan adjusts automatically.</p>`;
+ h+=`</div>`;$("t-today").innerHTML=h;$("mvdBtn").onclick=()=>{mvd=!mvd;drawToday()};}
+function drawTrack(){
+ const R=reality(),wk=weekKey(new Date());S.logs[wk]=S.logs[wk]||{};
+ let h=`<div class="card"><div class="k">Track · week of ${fmt(new Date(wk+"T00:00:00"))}</div><h2>How many hours did you actually spend?</h2><table><tr><th>Goal</th><th>Planned this week</th><th>Done</th><th>Status</th></tr>`+
+  R.G.map(g=>{const dn=+(S.logs[wk][g.id]||0),pl=g.alloc||0;const st=dn>=pl*.9?'<span class="ok">On track</span>':dn>=pl*.5?'<span class="warn">A little behind</span>':'<span class="bad">Behind</span>';
+   return `<tr><td>${esc(g.name)}</td><td>${hm(pl)}</td><td style="width:120px"><input type="number" min="0" step="0.5" data-log="${g.id}" value="${dn||""}" placeholder="0"></td><td>${st}</td></tr>`}).join("")+`</table>
+  <p class="note" style="margin-top:8px">Missed hours are not lost: the planner spreads them over the weeks you have left and warns you if a deadline needs to move.</p></div>`;
+ h+=`<div class="card"><h3>Adaptive plan</h3>`+R.G.map(g=>{const s=g.s;const fit=(g.alloc||0)>=s.req-0.01;
+  return `<div class="block"><div class="t">${esc(g.name)}</div><div style="flex:1"><div class="bar"><div style="width:${s.pct}%"></div></div><span class="note">${Math.round(s.pct)}% done · ${hm(s.rem)} left · new target from next week <b>${hm(s.next)}</b>/week</span>${fit?"":` <span class="bad">· doesn't fit anymore, see Reality check</span>`}</div></div>`}).join("")+`</div>`;
+ $("t-track").innerHTML=h;
+ document.querySelectorAll("[data-log]").forEach(el=>el.onchange=()=>{S.logs[wk][el.dataset.log]=Math.max(0,+el.value||0);save();drawTrack()});}
+function drawInsights(){
+ const R=reality();const weeks=Object.keys(S.logs).sort();const n=weeks.length;
+ let h=`<div class="card"><div class="k">Future projection</div><h2>If you keep your current pace…</h2><table><tr><th>Goal</th><th>Your pace</th><th>Finishes around</th><th>vs deadline</th></tr>`+
+  R.G.map(g=>{const hist=history(g,4);const rate=hist.length?hist.reduce((a,b)=>a+b,0)/hist.length:0;
+   if(g.s.rem<=0)return `<tr><td>${esc(g.name)}</td><td>—</td><td class="ok">Done 🎉</td><td></td></tr>`;
+   if(!hist.length)return `<tr><td>${esc(g.name)}</td><td>No data yet</td><td class="note">Log a week in Track</td><td></td></tr>`;
+   if(!rate)return `<tr><td>${esc(g.name)}</td><td>0 h/week</td><td class="bad">Won't finish at this pace</td><td class="note">Even 1 h a week gets it moving</td></tr>`;
+   const fin=new Date(today0().getTime()+g.s.rem/rate*WEEK);const diff=Math.round((fin-g.s.dl)/WEEK);
+   const atDl=Math.min(100,Math.round((g.s.done+rate*g.s.weeks)/g.hours*100));
+   return `<tr><td>${esc(g.name)}</td><td>${hm(rate)}/week</td><td>${fmt(fin)}</td><td>${diff<=0?`<span class="ok">${-diff} weeks early</span>`:`<span class="bad">${diff} weeks late</span> <span class="note">(${atDl}% by deadline)</span>`}</td></tr>`}).join("")+`</table></div>`;
+ // diagnosis
+ let diag=[];
+ if(n<1){diag.push(["Not enough data","Log at least one week in Track to get your diagnosis.","note"])}
+ else{const last=weeks.slice(-4);const planned=R.G.reduce((a,g)=>a+(g.alloc||0),0)||0.01;
+  const doneW=last.map(k=>Object.values(S.logs[k]).reduce((a,b)=>a+(+b||0),0));
+  const avg=doneW.reduce((a,b)=>a+b,0)/doneW.length;const comp=avg/planned;
+  const zero=doneW.filter(x=>x===0).length;
+  const mean=avg,sd=Math.sqrt(doneW.reduce((a,b)=>a+(b-mean)**2,0)/doneW.length);
+  const active=R.G.filter(g=>g.s.rem>0).length;
+  const touched=last.length?R.G.filter(g=>last.some(k=>+(S.logs[k][g.id]||0)>0)).length:0;
+  diag.push(["Completion",`You complete about ${Math.round(comp*100)}% of what you plan.`,comp>=.8?"ok":comp>=.5?"warn":"bad"]);
+  if(R.load>0.9&&comp<0.7)diag.push(["Over-planning","Your plan uses more than 90% of your free time. Plans that full break on the first busy day. Remove or delay one goal.","bad"]);
+  if(R.cap<R.need)diag.push(["Not enough time","Your goals need more hours than your week has. Move a deadline or free up time before adding effort.","bad"]);
+  if(active>3&&touched<active)diag.push(["Too many priorities",`${active} active goals, but only ${touched} got any time recently. Choose your top 3 for this month.`,"warn"]);
+  if(zero>0||(mean>0&&sd/mean>0.6))diag.push(["Inconsistency","Your weekly hours jump up and down. Smaller, fixed daily blocks beat big catch-up sessions.","warn"]);
+  if(diag.length===1&&comp>=.8)diag.push(["Strong rhythm","You're planning at the right size. Keep going, and consider adding one stretch goal.","ok"]);}
+ h+=`<div class="card"><div class="k">Weekly diagnosis</div><h2>Why things slip, based on your data</h2>`+diag.map(([t,d,c])=>`<div class="block"><div class="t ${c}">${t}</div><div>${d}</div></div>`).join("")+`</div>`;
+ $("t-insights").innerHTML=h;}
+function md(){
+ const R=reality(),C=conflicts(),wp=weekPlan();let o=`# My Life Plan\n\nReality check: ${R.verdict}. Goals need ${hm(R.need)} a week, I have ${hm(R.cap)}.\n\n## Goals\n`;
+ R.G.forEach(g=>{o+=`\n### ${g.name} (priority ${g.priority})\nDeadline: ${fmt(g.s.dl)} · ${hm(g.s.req)} per week\n`;phases(g).forEach(p=>o+=`- [ ] ${p.n}: ${fmt(p.st)} → ${fmt(p.en)} (${hm(p.h)})\n`)});
+ o+=`\n## Year plan\n`;C.months.forEach(m=>{if(m.act.length)o+=`- ${fmtM(m.ms)}: ${m.act.map(g=>g.name).join(", ")}\n`});
+ o+=`\n## This week\n`;wp.forEach((d,i)=>{if(d.items.length)o+=`- ${DAYS[i]}: ${d.items.map(it=>it.g.name+" ("+hm(it.h)+")").join(", ")}\n`});
+ return o;}
+function drawExport(){ $("md").value=S.goals.length?md():"";$("backup").value=JSON.stringify(S);}
+function copy(id,out){const el=$(id);el.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ if(navigator.clipboard){navigator.clipboard.writeText(el.value).then(()=>msg(out,"Copied")).catch(()=>msg(out,ok?"Copied":"Select the text and copy it"))}else msg(out,ok?"Copied":"Select the text and copy it");}
+
+/* ---------- example ---------- */
+function example(){const t=today0();const plus=m=>{const d=new Date(t);d.setMonth(d.getMonth()+m);return d.toISOString().slice(0,10)};
+ S.hours=[3,1.5,1.5,1,1.5,1,4];S.start="07:30";S.peak="morning";S.budget=300;S.cur="$";S.logs={};
+ S.goals=[{id:uid(),name:"Launch my online shop",area:"Career",deadline:plus(4),hours:90,cost:400,priority:1},
+  {id:uid(),name:"Run a 10K",area:"Health",deadline:plus(5),hours:60,cost:120,priority:2},
+  {id:uid(),name:"Learn Spanish basics",area:"Learning",deadline:plus(6),hours:80,cost:60,priority:2},
+  {id:uid(),name:"Redecorate the bedroom",area:"Home",deadline:plus(2),hours:25,cost:500,priority:3}];
+ save();drawSetup();}
+
+/* ---------- wire ---------- */
+drawTabs();drawSetup();show("setup");
+document.addEventListener("change",e=>{if(e.target.matches("[data-h],#start,#peak,#budget,#cur"))readSetup()});
+$("addGoal").onclick=()=>{const d=today0();d.setMonth(d.getMonth()+3);S.goals.push({id:uid(),name:"",area:"Career",deadline:d.toISOString().slice(0,10),hours:30,cost:0,priority:2});save();drawGoals()};
+$("example").onclick=example;
+let armed=false;$("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="Tap again to clear";setTimeout(()=>{armed=false;$("reset").textContent="Clear everything"},3000);return}armed=false;$("reset").textContent="Clear everything";S=blank();save();drawSetup()};
+$("build").onclick=()=>{readSetup();if(!S.goals.filter(valid).length){msg("saved","Add at least one goal with a name, deadline and hours.");return}show("reality")};
+$("copyMd").onclick=()=>copy("md","copied");$("copyBk").onclick=()=>copy("backup","bkmsg");
+$("restore").onclick=()=>{try{const s=JSON.parse($("backup").value);if(!s.goals||!s.hours)throw 0;S=s;save();drawSetup();msg("bkmsg","Restored")}catch(e){msg("bkmsg","That code doesn't look right")}};
+})();
+</script></body></html>
