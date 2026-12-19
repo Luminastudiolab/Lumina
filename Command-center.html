@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"SF Mono",Menlo,"Courier New",monospace;background:transparent}
+.w{border-radius:22px;padding:26px 30px;background:linear-gradient(120deg,#f5f0e8 0%,#efe8dd 60%,#e9e0d3 100%);color:#3a322b;position:relative;overflow:hidden;min-height:230px}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#e2d5c3 0%,rgba(226,213,195,0) 70%)}
+.k{font-size:11px;letter-spacing:.32em;color:#9a8573;text-transform:uppercase}
+.g{font-family:"Iowan Old Style","Palatino",Georgia,serif;font-size:40px;line-height:1.1;margin-top:8px}
+.g i{color:#7d6553}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;margin-top:16px}
+.clock{font-family:"Iowan Old Style","Palatino",Georgia,serif;font-size:30px}
+.date{font-size:14px;color:#7a6a5c}
+.bar{flex:1;min-width:220px}
+.bar .t{display:flex;justify-content:space-between;font-size:12px;color:#7a6a5c;margin-bottom:6px}
+.track{height:10px;border-radius:10px;background:#ffffffa0;overflow:hidden}
+.fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#b9a189,#7d6553)}
+.q{margin-top:18px;font-family:Georgia,serif;font-style:italic;font-size:16px;color:#4d4238;max-width:720px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:12px;padding:6px 12px;border-radius:20px;background:#ffffffb0;color:#5e5044}
+</style></head><body><div class="w">
+<div class="k">Command center · 2027</div>
+<div class="g" id="greet">Hello</div>
+<div class="row"><div><div class="clock" id="clock">--:--</div><div class="date" id="date"></div></div>
+<div class="bar"><div class="t"><span id="yl">2027</span><span id="yp"></span></div><div class="track"><div class="fill" id="fill" style="width:0"></div></div></div></div>
+<div class="q" id="quote"></div>
+<div class="chips"><span class="chip" id="c1"></span><span class="chip" id="c2"></span><span class="chip" id="c3"></span></div>
+</div>
+<script>
+const Q=["Small steps every day add up to a different life.","You don't need a new year. You need a new habit.","Plan gently, live fully.","Done is better than perfect.","Rest is part of the plan, not a break from it.","Start where you are. Use what you have. Do what you can.","Progress, not perfection.","The best time to start was yesterday. The next best is today.","Your future self is watching what you do today.","Make it small enough to do on your worst day.","Focus on what you can control.","One page a day is a book a year.","Protect your mornings and the day takes care of itself.","Be proud of how far you've come."];
+function tick(){const n=new Date(),h=n.getHours();
+document.getElementById('greet').innerHTML=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', <i>beautiful.</i>';
+document.getElementById('clock').textContent=n.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+document.getElementById('date').textContent=n.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const y=2027,s=new Date(y,0,1),e=new Date(y+1,0,1);let p=(n-s)/(e-s);
+let label,pct;
+if(p<0){const d=Math.ceil((s-n)/864e5);label='2027 starts in '+d+' day'+(d==1?'':'s');pct=0;}
+else if(p>1){label='2027 complete ✨';pct=100;}
+else{pct=Math.floor(p*1000)/10;const left=Math.ceil((e-n)/864e5);label=left+' days left in 2027';}
+document.getElementById('yl').textContent=label;document.getElementById('yp').textContent=pct+'% of 2027';document.getElementById('fill').style.width=pct+'%';
+const doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);document.getElementById('quote').textContent='"'+Q[doy%Q.length]+'"';
+const dow=n.getDay();const wk=Math.ceil((((n-new Date(n.getFullYear(),0,1))/864e5)+new Date(n.getFullYear(),0,1).getDay()+1)/7);
+document.getElementById('c1').textContent='Week '+wk;
+document.getElementById('c2').textContent=dow==0?'Sunday: time for your weekly review':dow==1?'Monday: set 3 priorities':dow==5?'Friday: tick off & celebrate':'Today: 3 priorities, no more';
+const m=n.getDate();document.getElementById('c3').textContent=m==1?'New month: re-score your Life Map':(new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-m)+' days left this month';}
+tick();setInterval(tick,20000);
+</script></body></html>

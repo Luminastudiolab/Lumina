@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"SF Mono",Menlo,"Courier New",monospace}
+.w{display:flex;flex-wrap:wrap;gap:16px}
+.c{flex:1;min-width:260px;border-radius:20px;padding:22px;background:linear-gradient(140deg,#f5f0e8,#ece4d8);color:#3a322b;text-align:center}
+.k{font-size:11px;letter-spacing:.3em;color:#9a8573;text-transform:uppercase}
+.t{font-family:"Iowan Old Style","Palatino",Georgia,serif;font-size:54px;margin:10px 0}
+button{border:0;border-radius:20px;padding:8px 16px;margin:3px;background:#7d6553;color:#fff;font-size:13px;cursor:pointer}
+button.s{background:#fff;color:#5e5044}
+.orb{width:120px;height:120px;margin:16px auto;border-radius:50%;background:radial-gradient(circle,#d9c8b2,#b9a189);transform:scale(.6);transition:transform 4s ease-in-out}
+.l{font-size:15px;color:#5e5044;min-height:20px}
+</style></head><body><div class="w">
+<div class="c"><div class="k">Focus timer</div><div class="t" id="t">25:00</div>
+<div><button onclick="setT(25)" class="s">25 min</button><button onclick="setT(50)" class="s">50 min</button><button onclick="setT(5)" class="s">5 min break</button></div>
+<div style="margin-top:8px"><button onclick="go()" id="g">Start</button><button onclick="setT(cur)" class="s">Reset</button></div></div>
+<div class="c"><div class="k">Breathe · 4-4-4-4</div><div class="orb" id="o"></div><div class="l" id="l">Tap start and follow the circle</div>
+<button onclick="breathe()" id="b">Start</button></div></div>
+<script>
+let cur=25,left=1500,run=null;
+function show(){document.getElementById('t').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');}
+function setT(m){cur=m;left=m*60;clearInterval(run);run=null;document.getElementById('g').textContent='Start';show();}
+function go(){if(run){clearInterval(run);run=null;document.getElementById('g').textContent='Start';return;}
+document.getElementById('g').textContent='Pause';run=setInterval(()=>{left--;show();if(left<=0){clearInterval(run);run=null;document.getElementById('t').textContent='Done ✨';document.getElementById('g').textContent='Start';left=cur*60;}},1000);}
+let br=null;const steps=[['Breathe in',1],['Hold',1],['Breathe out',.6],['Hold',.6]];
+function breathe(){const o=document.getElementById('o'),l=document.getElementById('l'),b=document.getElementById('b');
+if(br){clearInterval(br);br=null;b.textContent='Start';l.textContent='Tap start and follow the circle';o.style.transform='scale(.6)';return;}
+b.textContent='Stop';let i=0,rounds=0;const step=()=>{l.textContent=steps[i][0];o.style.transform='scale('+steps[i][1]+')';i=(i+1)%4;if(i==0&&++rounds>=4){clearInterval(br);br=null;b.textContent='Start';setTimeout(()=>{l.textContent='Well done. Notice how you feel.';o.style.transform='scale(.6)'},4000);}};step();br=setInterval(step,4000);}
+show();
+</script></body></html>
