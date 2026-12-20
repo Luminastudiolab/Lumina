@@ -10,10 +10,24 @@ body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#3a322b;
 h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
 h1 i{color:#7d6553}
 .sub{font-size:13px;line-height:1.6;color:#6a5a4d;margin-top:8px;max-width:640px;position:relative}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
 label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c}
 input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#3a322b;background:#fffdf9;border:1px solid #ddd0bf;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
 textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #e3d7c7;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7d6553;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a7462;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#4d4238;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#9a6450}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #9a6450;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
 button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#7d6553;color:#fff}
@@ -33,10 +47,15 @@ ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-st
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body><main class="w"><p class="k">School & Studies · tool</p><h1>Grade <i>calculator</i></h1><p class="sub">Find the score you need on your final exam to reach the course grade you want.</p><div class="grid"><label for="cur">My grade so far (%)<input id="cur" type="number" min="0" max="100" value="78" inputmode="decimal"></label><label for="w">Final exam is worth (%)<input id="w" type="number" min="1" max="100" value="40" inputmode="decimal"></label>
 <label for="tg">Grade I want (%)<input id="tg" type="number" min="0" max="100" value="85" inputmode="decimal"></label></div>
 <div class="row"><button id="go">Calculate</button></div><div id="res" class="out" hidden></div>
-<div class="row"><button class="ghost" id="copy" hidden>Copy</button><span class="toast" id="t" role="status"></span></div><p class="note">Assumes your grade so far counts for the rest of the course. Check your school’s grading rules. Nothing is saved.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+<div class="row"><button class="ghost" id="copy" hidden>Copy</button><span class="toast" id="t" role="status"></span></div><details class="ideas"><summary>Revision ideas · 10</summary><div class="ig"><p>Study methods that work</p><ul><li>Test yourself instead of re-reading</li><li>Spread revision over days, not one night</li><li>Explain the topic out loud as if teaching it</li><li>Do past papers under timed conditions</li><li>Mix topics in one session</li><li>Make one summary page per topic</li><li>Study in 25–50 minute blocks with breaks</li><li>Sleep well the night before the exam</li><li>Write down what you got wrong and review it</li><li>Start with the topic you like least</li></ul></div></details><p class="note">Assumes your grade so far counts for the rest of the course. Check your school’s grading rules. Nothing is saved.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
 function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
 function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
 $('go').onclick=()=>{const c=+$('cur').value,w=+$('w').value/100,g=+$('tg').value;$('res').hidden=false;
 if(!(w>0&&w<=1)||isNaN(c)||isNaN(g)){$('copy').hidden=true;$('res').innerHTML='<p class="muted">Fill in all three numbers.</p>';return}

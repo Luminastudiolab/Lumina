@@ -10,10 +10,24 @@ body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#3a322b;
 h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
 h1 i{color:#7d6553}
 .sub{font-size:13px;line-height:1.6;color:#6a5a4d;margin-top:8px;max-width:640px;position:relative}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
 label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c}
 input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#3a322b;background:#fffdf9;border:1px solid #ddd0bf;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
 textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #e3d7c7;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7d6553;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a7462;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#4d4238;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#9a6450}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #9a6450;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
 button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#7d6553;color:#fff}
@@ -30,18 +44,27 @@ ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-st
 .note{font-size:11px;color:#8a7462;margin-top:14px;line-height:1.6;position:relative}
 .toast{font-size:12px;color:#7d6553;min-height:16px}
 @media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body><main class="w"><p class="k">Home & Life · tool</p><h1>15-minute <i>reset</i></h1><p class="sub">Pick a room, start the timer and work down the list. When the timer ends, you stop. Done is better than perfect.</p><div class="grid"><label for="room">Room<select id="room"><option value="living">Living room</option><option value="kitchen">Kitchen</option><option value="bedroom">Bedroom</option><option value="bathroom">Bathroom</option><option value="desk">Desk</option></select></label></div>
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body><main class="w"><p class="k">Home & Life · tool</p><h1>15-minute <i>reset</i></h1><p class="sub">Pick a room, start the timer and work down the list. When the timer ends, you stop. Done is better than perfect.</p><div class="grid"><label for="room">Room<select id="room"><option value="living">Living room</option><option value="kitchen">Kitchen</option><option value="bedroom">Bedroom</option><option value="bathroom">Bathroom</option><option value="desk">Desk</option><option value="entry">Entryway</option><option value="laundry">Laundry</option><option value="fridge">Fridge</option><option value="car">Car</option></select></label></div>
 <div class="out" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><p class="big" id="clock" style="font-size:56px">15:00</p><div class="row" style="margin-top:0"><button id="st">Start</button><button class="ghost" id="rs">Reset</button></div></div>
-<div id="list" class="out"></div><p class="note">Nothing is saved. Tick off your weekly cleaning in Home & Life when you finish.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+<div id="list" class="out"></div><details class="ideas"><summary>More reset ideas · 15</summary><div class="ig"><p>5-minute quick wins</p><ul><li>Make the bed</li><li>Clear the kitchen sink</li><li>Take out one bag of rubbish</li><li>Put shoes away</li><li>Wipe the bathroom sink</li><li>Open the windows</li><li>Put away 10 things</li><li>Empty the dishwasher</li></ul></div><div class="ig"><p>Weekly rhythm</p><ul><li>Monday: laundry</li><li>Tuesday: bathroom</li><li>Wednesday: dusting</li><li>Thursday: floors</li><li>Friday: kitchen and fridge</li><li>Saturday: change bed sheets</li><li>Sunday: plan the week and reset</li></ul></div></details><p class="note">Nothing is saved. Tick off your weekly cleaning in Home & Life when you finish.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
 function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
 function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
 const R={living:['Clear the floor and put things back','Fold blankets, fluff cushions','Clear and wipe the coffee table','Take cups and plates to the kitchen','Quick dust or vacuum'],
 kitchen:['Load or empty the dishwasher','Wash anything left in the sink','Wipe the counters and stove','Take out the trash','Wipe the table and sweep'],
 bedroom:['Make the bed','Put clothes away or in the laundry','Clear the bedside table','Open the window for fresh air','Quick tidy of the floor'],
 bathroom:['Put products back in place','Wipe the sink and mirror','Swap the towels','Wipe the toilet','Empty the bin'],
-desk:['Clear papers into one pile','Throw away rubbish','Wipe the desk','Put pens and cables away','Write tomorrow’s top 3 on a note']};
+desk:['Clear papers into one pile','Throw away rubbish','Wipe the desk','Put pens and cables away','Write tomorrow’s top 3 on a note'],
+entry:['Put shoes on the rack','Hang up coats and bags','Sort the post','Wipe the door handle','Shake out the doormat'],
+laundry:['Start one load','Fold what’s dry','Match the socks','Put one basket away','Wipe the machine seal'],
+fridge:['Throw out old food','Wipe one shelf','Group similar items','Write a list of what’s missing','Plan a meal from what’s left'],
+car:['Take out rubbish','Shake out the mats','Wipe the dashboard','Clean the inside of the windscreen','Put loose things in a bag']};
 let left=900,iv=null,run=false;
 function draw(){$('list').innerHTML='<ul class="l">'+R[$('room').value].map((x,i)=>'<li><label style="flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:15px;color:#3a322b;min-height:36px"><input type="checkbox" style="width:22px;height:22px;min-height:22px">~3 min · '+x+'</label></li>').join('')+'</ul>'}
 function show(){$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}

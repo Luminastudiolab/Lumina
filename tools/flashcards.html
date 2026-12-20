@@ -10,10 +10,24 @@ body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#3a322b;
 h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
 h1 i{color:#7d6553}
 .sub{font-size:13px;line-height:1.6;color:#6a5a4d;margin-top:8px;max-width:640px;position:relative}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
 label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c}
 input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#3a322b;background:#fffdf9;border:1px solid #ddd0bf;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
 textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #e3d7c7;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7d6553;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a7462;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#4d4238;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#9a6450}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #9a6450;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
 button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#7d6553;color:#fff}
@@ -37,10 +51,15 @@ au revoir – goodbye
 pomme – apple</textarea></label></div>
 <div class="row"><button id="go">Start review</button></div>
 <div id="card" class="out" hidden style="text-align:center"><p class="muted" id="cnt"></p><button id="face" class="ghost" style="width:100%;min-height:150px;border-radius:16px;font-family:'Iowan Old Style',Palatino,Georgia,serif;font-size:34px;letter-spacing:0;margin-top:10px"></button><p class="muted" style="margin-top:8px">Tap the card to flip</p>
-<div class="row" style="justify-content:center"><button class="ghost" id="no">Again</button><button id="yes">I knew it</button></div></div><p class="note">Nothing is saved. Your words stay in your Word Bank in Notion.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+<div class="row" style="justify-content:center"><button class="ghost" id="no">Again</button><button id="yes">I knew it</button></div></div><details class="ideas"><summary>Sample decks & tips · 11</summary><div class="ig"><p>Tap to load a deck</p><div class="row"><button type="button" class="chip" data-fill="{&quot;words&quot;: &quot;hola \u2013 hello\ngracias \u2013 thank you\npor favor \u2013 please\nadi\u00f3s \u2013 goodbye\nagua \u2013 water\ncasa \u2013 house\nlibro \u2013 book\namigo \u2013 friend\ncomida \u2013 food\ntrabajo \u2013 work&quot;}">Spanish basics</button><button type="button" class="chip" data-fill="{&quot;words&quot;: &quot;bonjour \u2013 hello\nmerci \u2013 thank you\ns\u2019il vous pla\u00eet \u2013 please\nau revoir \u2013 goodbye\neau \u2013 water\nmaison \u2013 house\nlivre \u2013 book\nami \u2013 friend\nmanger \u2013 to eat\ntravail \u2013 work&quot;}">French basics</button><button type="button" class="chip" data-fill="{&quot;words&quot;: &quot;give up \u2013 stop trying\nlook after \u2013 take care of\nrun out of \u2013 have none left\nput off \u2013 delay\nfind out \u2013 discover\nget along \u2013 have a good relationship\nturn down \u2013 refuse\ncome across \u2013 find by chance&quot;}">English phrasal verbs</button><button type="button" class="chip" data-fill="{&quot;words&quot;: &quot;ciao \u2013 hello / bye\ngrazie \u2013 thank you\nper favore \u2013 please\nacqua \u2013 water\ncasa \u2013 house\nlibro \u2013 book\namico \u2013 friend\ncibo \u2013 food&quot;}">Italian basics</button><button type="button" class="chip" data-fill="{&quot;words&quot;: &quot;lunes \u2013 Monday\nmartes \u2013 Tuesday\nmi\u00e9rcoles \u2013 Wednesday\njueves \u2013 Thursday\nviernes \u2013 Friday\ns\u00e1bado \u2013 Saturday\ndomingo \u2013 Sunday&quot;}">Days of the week (Spanish)</button></div></div><div class="ig"><p>How to learn faster</p><ul><li>Review a little every day instead of a lot once a week</li><li>Say each word out loud</li><li>Make a sentence with every new word</li><li>Review again tomorrow, then in 3 days, then in a week</li><li>Keep decks small: 10–20 words</li><li>Add words you actually meet in real life</li></ul></div></details><p class="note">Nothing is saved. Your words stay in your Word Bank in Notion.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
 function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
 function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
 let deck=[],i=0,flip=false,known=0,again=[];
 function parse(){return $('words').value.split('\n').map(l=>l.split(/\s+[–—-]\s+|\t|\s*=\s*|\s*:\s+/)).filter(p=>p.length>=2&&p[0].trim()&&p[1].trim()).map(p=>[p[0].trim(),p.slice(1).join(' - ').trim()])}

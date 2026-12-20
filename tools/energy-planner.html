@@ -10,10 +10,24 @@ body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#3a322b;
 h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
 h1 i{color:#7d6553}
 .sub{font-size:13px;line-height:1.6;color:#6a5a4d;margin-top:8px;max-width:640px;position:relative}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
 label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c}
 input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#3a322b;background:#fffdf9;border:1px solid #ddd0bf;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
 textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #e3d7c7;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7d6553;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a7462;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#4d4238;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#9a6450}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #9a6450;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
 button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#7d6553;color:#fff}
@@ -33,10 +47,15 @@ ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-st
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body><main class="w"><p class="k">Focus Studio · tool</p><h1>Energy <i>planner</i></h1><p class="sub">Tell it when you wake up and go to sleep. It suggests when to do deep work, easy tasks and rest, as a starting point you can adjust.</p><div class="grid"><label for="wake">Wake up<input id="wake" type="time" value="07:00"></label><label for="bed">Go to sleep<input id="bed" type="time" value="23:00"></label>
 <label for="type">You feel sharpest<select id="type"><option value="0">In the morning</option><option value="1" selected>Late morning</option><option value="2">In the afternoon or evening</option></select></label></div>
 <div class="row"><button id="go">Plan my day</button></div><div id="res" class="out" hidden></div>
-<div class="row"><button class="ghost" id="copy" hidden>Copy plan</button><span class="toast" id="t" role="status"></span></div><p class="note">Nothing you type here is saved or sent anywhere. Copy what you want to keep into your planner.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+<div class="row"><button class="ghost" id="copy" hidden>Copy plan</button><span class="toast" id="t" role="status"></span></div><details class="ideas"><summary>Ideas for each block · 30</summary><div class="ig"><p>Deep work ideas</p><ul><li>Write the report or essay</li><li>Study a hard topic</li><li>Plan a project step by step</li><li>Design or create something</li><li>Do your budget review</li><li>Learn a new skill</li><li>Solve the problem you keep avoiding</li><li>Write content for the week</li></ul></div><div class="ig"><p>Easy task ideas</p><ul><li>Reply to emails and messages</li><li>Pay bills and admin</li><li>Tidy your desk</li><li>Make phone calls</li><li>Errands and shopping</li><li>Update your to-do list</li><li>File documents</li><li>Schedule appointments</li></ul></div><div class="ig"><p>Energy boosters</p><ul><li>A 10-minute walk outside</li><li>A glass of water</li><li>Open the window for fresh air</li><li>Stretch for five minutes</li><li>Step away from screens</li><li>A short power nap (under 20 minutes)</li><li>A protein snack</li><li>Music for one song, then back to work</li></ul></div><div class="ig"><p>Wind-down ideas</p><ul><li>Write tomorrow’s top 3</li><li>Dim the lights</li><li>Read a few pages</li><li>Prepare clothes for tomorrow</li><li>Phone on charge outside the bedroom</li><li>A warm shower</li></ul></div></details><p class="note">Nothing you type here is saved or sent anywhere. Copy what you want to keep into your planner.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
 function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
 function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
 function m(v){const[a,b]=v.split(':').map(Number);return a*60+b}
 function f(x){x=((x%1440)+1440)%1440;const h=Math.floor(x/60),mi=x%60;return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')}

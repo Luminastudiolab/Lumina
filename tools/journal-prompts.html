@@ -10,10 +10,24 @@ body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#3a322b;
 h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
 h1 i{color:#7d6553}
 .sub{font-size:13px;line-height:1.6;color:#6a5a4d;margin-top:8px;max-width:640px;position:relative}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
 label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c}
 input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#3a322b;background:#fffdf9;border:1px solid #ddd0bf;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
 textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #e3d7c7;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7d6553;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a7462;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#4d4238;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#9a6450}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #9a6450;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
 button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#7d6553;color:#fff}
@@ -31,17 +45,25 @@ ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-st
 .toast{font-size:12px;color:#7d6553;min-height:16px}
 @media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body><main class="w"><p class="k">Journal & Reflection · tool</p><h1>Journal <i>prompts</i></h1><p class="sub">Choose how you feel today and get a question to write about. Not the right one? Ask for another.</p><div class="row" id="moods" role="group" aria-label="How I feel"></div><div id="res" class="out"><p class="muted">Choose a mood above.</p></div>
-<div class="row"><button id="again" disabled>Another question</button><button class="ghost" id="copy" disabled>Copy</button><span class="toast" id="t" role="status"></span></div><p class="note">Nothing you type here is saved or sent anywhere. Copy what you want to keep into your planner.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+<div class="row"><button id="again" disabled>Another question</button><button class="ghost" id="copy" disabled>Copy</button><span class="toast" id="t" role="status"></span></div><details class="ideas"><summary>More ways to journal · 16</summary><div class="ig"><p>Quick formats</p><ul><li>3 good things today</li><li>One win, one lesson, one thank-you</li><li>Rose, thorn, bud</li><li>A letter to your future self</li><li>A letter you’ll never send</li><li>Brain dump, then circle one thing</li><li>Describe today in 5 words</li><li>What would make tomorrow great?</li></ul></div><div class="ig"><p>Deeper questions</p><ul><li>What do I need more of right now?</li><li>What am I pretending not to know?</li><li>Which habit is helping me most?</li><li>What would I do if I wasn’t afraid?</li><li>Who do I want to become this year?</li><li>What am I proud of that nobody sees?</li><li>What drained me this week, and what filled me up?</li><li>What do I want to remember from this month?</li></ul></div></details><p class="note">Nothing you type here is saved or sent anywhere. Copy what you want to keep into your planner.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
 function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
 function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
-const P={Calm:['What is going well right now that you don’t want to forget?','What helped you feel this calm today?','What would you like more of this week?','Describe this moment in five details.'],
-Anxious:['What exactly are you worried about? Write it all down.','What part of this can you control today?','What would you tell a friend who felt this way?','What is one small thing that would help in the next hour?'],
-Happy:['What made you smile today, and why?','Who would you like to thank, and for what?','How can you make more days like this one?','What are you proud of this week?'],
-Tired:['What is draining your energy lately?','What can you say no to this week?','What does real rest look like for you?','What is one thing you can let go of today?'],
-Stuck:['What would you do if you knew you couldn’t fail?','What is the smallest next step you can take?','What are you avoiding, and why?','What did you learn from the last time you felt stuck?'],
-Grateful:['List five small things you’re grateful for today.','Who made your life easier this week?','What is something you have now that you once wished for?','What lesson are you grateful to have learned?']};
+const P={Calm:['What is going well right now that you don’t want to forget?','What helped you feel this calm today?','What would you like more of this week?','Describe this moment in five details.','What does a perfect slow morning look like for you?','What are you looking forward to this month?'],
+Anxious:['What exactly are you worried about? Write it all down.','What part of this can you control today?','What would you tell a friend who felt this way?','What is one small thing that would help in the next hour?','What is the worst that could happen, and how would you cope?','What has helped you through anxious days before?'],
+Happy:['What made you smile today, and why?','Who would you like to thank, and for what?','How can you make more days like this one?','What are you proud of this week?','Who would you like to share this feeling with?','What does this day teach you about what you need?'],
+Tired:['What is draining your energy lately?','What can you say no to this week?','What does real rest look like for you?','What is one thing you can let go of today?','What would you do with a free afternoon to rest?','Which routines could you make easier?'],
+Stuck:['What would you do if you knew you couldn’t fail?','What is the smallest next step you can take?','What are you avoiding, and why?','What did you learn from the last time you felt stuck?','Who could help you move forward?','What would you do if no one was watching?'],
+Grateful:['List five small things you’re grateful for today.','Who made your life easier this week?','What is something you have now that you once wished for?','What lesson are you grateful to have learned?','Which part of your body are you thankful for, and why?','What made you laugh recently?'],
+Lonely:['Who do you miss, and what would you say to them?','What kind of connection do you need most right now?','Who could you reach out to today with a small message?','When did you last feel truly understood?','What do you enjoy doing in your own company?','What community would you like to belong to?'],
+Angry:['What exactly made you angry? Write it without editing.','What need of yours was not met?','What is in your control here, and what isn’t?','What would you say if you could say anything?','What would calm look like in an hour?','What boundary does this anger point to?'],
+Motivated:['What do you want to start while you feel this way?','What is the first step you can take in the next hour?','What would make this week a win?','What has been holding you back, and how can you remove it?','Who could you share your plan with?','How will you keep going when this feeling fades?']};
 let mood=null,last='';
 $('moods').innerHTML=Object.keys(P).map(k=>'<button class="chip" aria-pressed="false" data-m="'+k+'">'+k+'</button>').join('');
 $('moods').querySelectorAll('button').forEach(b=>b.onclick=()=>{mood=b.dataset.m;$('moods').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pick()});
