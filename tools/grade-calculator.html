@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grade Calculator · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#7d6553}
+input[type=checkbox]{accent-color:#7d6553}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#3a322b;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f5f0e8 0%,#efe8dd 60%,#e9e0d3 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#e2d5c3 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#8a7462;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#7d6553}
+.sub{font-size:13px;line-height:1.6;color:#6a5a4d;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;position:relative}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#3a322b;background:#fffdf9;border:1px solid #ddd0bf;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #9a6450;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#7d6553;color:#fff}
+button.ghost{background:#fffdf9;color:#5e5044;border:1px solid #ddd0bf}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fffdf9cc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#7d6553}
+.muted{font-size:12px;color:#7a6a5c;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#fffdf9;border:1px solid #e3d7c7;color:#5e5044;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#7d6553;color:#fff;border-color:#7d6553}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#8a7462;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#7d6553;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body><main class="w"><p class="k">School & Studies · tool</p><h1>Grade <i>calculator</i></h1><p class="sub">Find the score you need on your final exam to reach the course grade you want.</p><div class="grid"><label for="cur">My grade so far (%)<input id="cur" type="number" min="0" max="100" value="78" inputmode="decimal"></label><label for="w">Final exam is worth (%)<input id="w" type="number" min="1" max="100" value="40" inputmode="decimal"></label>
+<label for="tg">Grade I want (%)<input id="tg" type="number" min="0" max="100" value="85" inputmode="decimal"></label></div>
+<div class="row"><button id="go">Calculate</button></div><div id="res" class="out" hidden></div>
+<div class="row"><button class="ghost" id="copy" hidden>Copy</button><span class="toast" id="t" role="status"></span></div><p class="note">Assumes your grade so far counts for the rest of the course. Check your school’s grading rules. Nothing is saved.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+$('go').onclick=()=>{const c=+$('cur').value,w=+$('w').value/100,g=+$('tg').value;$('res').hidden=false;
+if(!(w>0&&w<=1)||isNaN(c)||isNaN(g)){$('copy').hidden=true;$('res').innerHTML='<p class="muted">Fill in all three numbers.</p>';return}
+const need=(g-c*(1-w))/w,r=Math.round(need*10)/10;let msg;
+if(need>100)msg='That needs more than 100%, so it isn’t reachable with this exam alone. Talk to your teacher about extra credit, or aim for '+Math.floor(c*(1-w)+100*w)+'%.';
+else if(need<=0)msg='You’ve already secured it. Keep going steady.';else if(need>90)msg='Possible, but you’ll need a strong exam. Start revising early.';else msg='Very doable with a solid revision plan.';
+$('copy').hidden=false;$('res').innerHTML='<p class="muted">To finish with '+g+'%</p><p class="big">'+(need<=0?'0':Math.min(r,999))+'% <i>on the final</i></p><p class="muted" style="margin-top:6px">'+msg+'</p>';
+window._out='I need '+(need<=0?0:r)+'% on the final to get '+g+'% overall'};
+$('copy').onclick=()=>copyText(window._out,$('t'));</script></body></html>

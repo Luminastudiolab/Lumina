@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reading Pace · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#7d6553}
+input[type=checkbox]{accent-color:#7d6553}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#3a322b;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f5f0e8 0%,#efe8dd 60%,#e9e0d3 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#e2d5c3 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#8a7462;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#7d6553}
+.sub{font-size:13px;line-height:1.6;color:#6a5a4d;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;position:relative}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#3a322b;background:#fffdf9;border:1px solid #ddd0bf;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #9a6450;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#7d6553;color:#fff}
+button.ghost{background:#fffdf9;color:#5e5044;border:1px solid #ddd0bf}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fffdf9cc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#7d6553}
+.muted{font-size:12px;color:#7a6a5c;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#fffdf9;border:1px solid #e3d7c7;color:#5e5044;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#7d6553;color:#fff;border-color:#7d6553}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#8a7462;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#7d6553;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body><main class="w"><p class="k">Reading Nook · tool</p><h1>Reading <i>pace</i></h1><p class="sub">Find out how many pages a day you need to finish a book by your date, and how long that takes each day.</p><div class="grid"><label for="tot">Total pages<input id="tot" type="number" min="1" value="320" inputmode="numeric"></label><label for="cur">I’m on page<input id="cur" type="number" min="0" value="40" inputmode="numeric"></label>
+<label for="by">Finish by<input id="by" type="date"></label><label for="pph">Pages I read per hour<input id="pph" type="number" min="1" value="30" inputmode="numeric"></label></div>
+<div class="row"><button id="go">Calculate</button></div><div id="res" class="out" hidden></div>
+<div class="row"><button class="ghost" id="copy" hidden>Copy</button><span class="toast" id="t" role="status"></span></div><p class="note">Nothing you type here is saved or sent anywhere. Copy what you want to keep into your planner.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+const td=new Date();td.setHours(0,0,0,0);const d2=new Date(td);d2.setDate(d2.getDate()+14);$('by').value=d2.toISOString().slice(0,10);
+$('go').onclick=()=>{const t=+$('tot').value,c=+$('cur').value||0,p=+$('pph').value,d=new Date($('by').value+'T00:00'),left=t-c;$('res').hidden=false;
+if(!(t>0)||left<=0){$('copy').hidden=true;$('res').innerHTML='<p class="big">'+(left<=0&&t>0?'Finished! <i>Rate it in your Bookshelf.</i>':'Enter the total pages.')+'</p>';return}
+if(isNaN(d)||d<td){$('copy').hidden=true;$('res').innerHTML='<p class="muted">Choose today or a later date.</p>';return}
+const days=Math.round((d-td)/864e5)+1,ppd=Math.ceil(left/days),min=p>0?Math.round(ppd/p*60):null;
+$('copy').hidden=false;$('res').innerHTML='<p class="muted">'+left+' pages left · '+days+' day'+(days>1?'s':'')+' including today</p><p class="big">'+ppd+' <i>pages a day</i></p>'+(min!==null?'<p class="muted">About '+min+' minutes of reading a day.</p>':'')+'<p class="muted" style="margin-top:8px">'+Math.round(c/t*100)+'% read so far.</p>';
+window._out='Read '+ppd+' pages a day'+(min!==null?' (~'+min+' min)':'')+' to finish by '+d.toLocaleDateString([], {day:'numeric',month:'long'})};
+$('copy').onclick=()=>copyText(window._out,$('t'));</script></body></html>

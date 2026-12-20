@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Energy Planner · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#7d6553}
+input[type=checkbox]{accent-color:#7d6553}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#3a322b;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f5f0e8 0%,#efe8dd 60%,#e9e0d3 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#e2d5c3 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#8a7462;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#7d6553}
+.sub{font-size:13px;line-height:1.6;color:#6a5a4d;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;position:relative}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#3a322b;background:#fffdf9;border:1px solid #ddd0bf;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #9a6450;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#7d6553;color:#fff}
+button.ghost{background:#fffdf9;color:#5e5044;border:1px solid #ddd0bf}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fffdf9cc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#7d6553}
+.muted{font-size:12px;color:#7a6a5c;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#fffdf9;border:1px solid #e3d7c7;color:#5e5044;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#7d6553;color:#fff;border-color:#7d6553}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#8a7462;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#7d6553;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body><main class="w"><p class="k">Focus Studio · tool</p><h1>Energy <i>planner</i></h1><p class="sub">Tell it when you wake up and go to sleep. It suggests when to do deep work, easy tasks and rest, as a starting point you can adjust.</p><div class="grid"><label for="wake">Wake up<input id="wake" type="time" value="07:00"></label><label for="bed">Go to sleep<input id="bed" type="time" value="23:00"></label>
+<label for="type">You feel sharpest<select id="type"><option value="0">In the morning</option><option value="1" selected>Late morning</option><option value="2">In the afternoon or evening</option></select></label></div>
+<div class="row"><button id="go">Plan my day</button></div><div id="res" class="out" hidden></div>
+<div class="row"><button class="ghost" id="copy" hidden>Copy plan</button><span class="toast" id="t" role="status"></span></div><p class="note">Nothing you type here is saved or sent anywhere. Copy what you want to keep into your planner.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+function m(v){const[a,b]=v.split(':').map(Number);return a*60+b}
+function f(x){x=((x%1440)+1440)%1440;const h=Math.floor(x/60),mi=x%60;return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')}
+$('go').onclick=()=>{const w=m($('wake').value),b0=m($('bed').value);let b=b0<=w?b0+1440:b0;const awake=b-w;
+if(awake<8*60){$('res').hidden=false;$('copy').hidden=true;$('res').innerHTML='<p class="muted">Those times give you less than 8 hours awake. Check the times and try again.</p>';return}
+const sh=[[60,180],[150,270],[360,480]][$('type').value];
+const ez=Math.min(90,sh[0]-30);const blocks=[['Ease in',w,w+ez,'Water, light, a calm start. No hard tasks yet.'],['Easy tasks',w+ez,w+sh[0]-30,'Emails, errands and admin while your focus warms up.'],['Plan the day',w+sh[0]-30,w+sh[0],'Pick today’s three priorities.'],['Deep work',w+sh[0],w+sh[1],'Your best focus. Do the hardest, most important task.'],['Easy tasks',w+sh[1],w+sh[1]+120,'Emails, calls, errands, admin.'],['Second wind',w+sh[1]+180,w+sh[1]+270,'Good for creative work, meetings or learning.'],['Wind down',b-60,b,'Screens off, tomorrow’s list, then rest.']].filter(x=>x[2]<=b&&x[1]<x[2]);
+$('res').hidden=false;$('copy').hidden=false;
+$('res').innerHTML='<ul class="l">'+blocks.map(x=>'<li><span style="min-width:120px;color:#7d6553">'+f(x[1])+'–'+f(x[2])+'</span><span><b style="font-weight:600">'+x[0]+'</b><br><span class="muted">'+x[3]+'</span></span></li>').join('')+'</ul><p class="muted" style="margin-top:10px">Everyone is different. Track your energy for a week and move the blocks to fit you.</p>';
+window._out=blocks.map(x=>f(x[1])+'–'+f(x[2])+'  '+x[0]+': '+x[3]).join('\n')};
+$('copy').onclick=()=>copyText(window._out,$('t'));</script></body></html>

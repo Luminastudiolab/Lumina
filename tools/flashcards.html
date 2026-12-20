@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flashcards · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#7d6553}
+input[type=checkbox]{accent-color:#7d6553}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#3a322b;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f5f0e8 0%,#efe8dd 60%,#e9e0d3 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#e2d5c3 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#8a7462;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#7d6553}
+.sub{font-size:13px;line-height:1.6;color:#6a5a4d;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;position:relative}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6a5c}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#3a322b;background:#fffdf9;border:1px solid #ddd0bf;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #9a6450;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#7d6553;color:#fff}
+button.ghost{background:#fffdf9;color:#5e5044;border:1px solid #ddd0bf}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fffdf9cc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#7d6553}
+.muted{font-size:12px;color:#7a6a5c;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#fffdf9;border:1px solid #e3d7c7;color:#5e5044;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#7d6553;color:#fff;border-color:#7d6553}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#8a7462;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#7d6553;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body><main class="w"><p class="k">Language Lab · tool</p><h1>Flash<i>cards</i></h1><p class="sub">Paste words from your Word Bank, one per line, as word – meaning. Then flip, review and repeat the ones you missed.</p><div class="grid" style="grid-template-columns:1fr"><label for="words">Your words<textarea id="words">bonjour – hello
+merci – thank you
+s’il vous plaît – please
+au revoir – goodbye
+pomme – apple</textarea></label></div>
+<div class="row"><button id="go">Start review</button></div>
+<div id="card" class="out" hidden style="text-align:center"><p class="muted" id="cnt"></p><button id="face" class="ghost" style="width:100%;min-height:150px;border-radius:16px;font-family:'Iowan Old Style',Palatino,Georgia,serif;font-size:34px;letter-spacing:0;margin-top:10px"></button><p class="muted" style="margin-top:8px">Tap the card to flip</p>
+<div class="row" style="justify-content:center"><button class="ghost" id="no">Again</button><button id="yes">I knew it</button></div></div><p class="note">Nothing is saved. Your words stay in your Word Bank in Notion.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+let deck=[],i=0,flip=false,known=0,again=[];
+function parse(){return $('words').value.split('\n').map(l=>l.split(/\s+[–—-]\s+|\t|\s*=\s*|\s*:\s+/)).filter(p=>p.length>=2&&p[0].trim()&&p[1].trim()).map(p=>[p[0].trim(),p.slice(1).join(' - ').trim()])}
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function show(){if(i>=deck.length){if(again.length){deck=shuffle(again);again=[];i=0}else{$('face').textContent='All done ✨';$('cnt').textContent=known+' learned. Add the tricky ones to tomorrow’s review.';$('yes').disabled=$('no').disabled=true;return}}
+flip=false;$('face').textContent=deck[i][0];$('cnt').textContent=(i+1)+' / '+deck.length+(again.length?' · '+again.length+' to repeat':'')}
+$('go').onclick=()=>{deck=shuffle(parse());if(!deck.length){$('card').hidden=false;$('face').textContent='Use: word – meaning';$('cnt').textContent='No cards found';return}i=0;known=0;again=[];$('yes').disabled=$('no').disabled=false;$('card').hidden=false;show()};
+$('face').onclick=()=>{if(i>=deck.length)return;flip=!flip;$('face').textContent=deck[i][flip?1:0]};
+$('yes').onclick=()=>{known++;i++;show()};$('no').onclick=()=>{again.push(deck[i]);i++;show()};</script></body></html>
