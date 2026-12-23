@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Packing List Maker · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#4a6a88}
+input[type=checkbox]{accent-color:#4a6a88}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#1f2d3a;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f6fafd 0%,#edf4fa 60%,#e3edf6 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#d6e6f3 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#6b86a0;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#4a6a88}
+.sub{font-size:13px;line-height:1.6;color:#4f6a82;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#617c95}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#1f2d3a;background:#fbfdff;border:1px solid #cddcea;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #d5e2ee;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#4a6a88;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b86a0;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#33495d;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#5d8fb8}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #5d8fb8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#4a6a88;color:#fff}
+button.ghost{background:#fbfdff;color:#3e566c;border:1px solid #cddcea}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fbfdffcc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#4a6a88}
+.muted{font-size:12px;color:#617c95;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#fbfdff;border:1px solid #d5e2ee;color:#3e566c;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#4a6a88;color:#fff;border-color:#4a6a88}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#6b86a0;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#4a6a88;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.w{background:linear-gradient(160deg,#f6fafd 0%,#edf4fa 55%,#e3edf6 100%)!important;border:1px solid #e0ebf5}
+.w:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,#fff 0 1.1px,transparent 1.8px),radial-gradient(circle,#ffffffcc 0 2.2px,transparent 3px);background-size:97px 89px,61px 57px,143px 131px;background-position:12px 9px,37px 41px,70px 20px}
+.w>*{position:relative;z-index:1}
+.k:before{content:"❄ ";letter-spacing:0}
+</style></head><body><main class="w"><p class="k">Travel Lodge · tool</p><h1>Packing <i>list</i></h1><p class="sub">Tell it about your trip and get a checklist with the right amounts. Tick things off as you pack.</p><div class="grid"><label for="days">Nights away<input id="days" type="number" min="1" max="60" value="5" inputmode="numeric"></label>
+<label for="kind">Trip type<select id="kind"><option value="city">City break</option><option value="beach">Beach</option><option value="work">Work trip</option><option value="cold">Cold weather</option><option value="active">Hiking or active</option></select></label>
+<label for="wash">Laundry there?<select id="wash"><option value="0">No</option><option value="1">Yes</option></select></label>
+<label for="fly">Flying?<select id="fly"><option value="1">Yes</option><option value="0">No</option></select></label></div>
+<div class="row"><button id="go">Make my list</button></div><div id="res" class="out" hidden></div>
+<div class="row"><button class="ghost" id="copy" hidden>Copy list</button><span class="toast" id="t" role="status"></span></div><details class="ideas"><summary>Packing tips · 16</summary><div class="ig"><p>Don’t forget</p><ul><li>Chargers and adapters</li><li>Medicines in your hand luggage</li><li>Copies of your documents (photo on your phone too)</li><li>A pen for forms</li><li>Reusable water bottle</li><li>Small bag for dirty laundry</li><li>Snacks for the journey</li><li>Sunglasses</li><li>Earplugs and eye mask</li><li>Hand sanitiser</li></ul></div><div class="ig"><p>Smart packing</p><ul><li>Roll clothes to save space</li><li>Pick one colour palette so everything matches</li><li>Wear your heaviest shoes on the plane</li><li>Put liquids in one clear bag</li><li>Leave space for things you buy</li><li>Check the weather the night before</li></ul></div></details><p class="note">Ticks are not saved. Copy the list into the Travel Lodge to keep it.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+$('go').onclick=()=>{const d=Math.max(1,+$('days').value||1),k=$('kind').value,wash=$('wash').value==='1',fly=$('fly').value==='1';const c=wash?Math.min(d+1,4):Math.min(d+1,10);
+const L={'Clothes':[[c,'tops'],[Math.ceil(c/2),'bottoms'],[c,'underwear'],[c,'pairs of socks'],[1,'sleepwear'],[1,'comfortable shoes'],[1,'light jacket']],
+'Toiletries':[[1,'toothbrush and toothpaste'],[1,'skincare and sunscreen'],[1,'hairbrush'],[1,'deodorant'],[1,'any medicines you take']],
+'Tech':[[1,'phone charger'],[1,'power bank'],[1,'headphones']],
+'Documents':[[1,'ID or passport'],[1,'bank card and some cash'],[1,'booking confirmations']]};
+if(k==='beach')L['Clothes'].push([2,'swimsuits'],[1,'sandals'],[1,'sun hat'],[1,'sunglasses'],[1,'beach towel']);
+if(k==='work')L['Clothes'].push([Math.min(d,5),'work outfits'],[1,'smart shoes']),L['Tech'].push([1,'laptop and charger']);
+if(k==='cold')L['Clothes'].push([1,'warm coat'],[2,'sweaters'],[1,'hat, scarf and gloves'],[1,'warm boots'],[2,'thermal layers']);
+if(k==='active')L['Clothes'].push([Math.min(d,4),'sports outfits'],[1,'hiking shoes'],[1,'rain jacket']),L['Extras']=[[1,'water bottle'],[1,'small first-aid kit'],[1,'snacks']];
+if(k==='city')L['Clothes'].push([1,'outfit for a nice dinner']);
+if(fly)L['Documents'].push([1,'boarding pass']),L['Toiletries'].push([1,'clear bag for liquids']);
+if(wash)L['Toiletries'].push([1,'small laundry soap']);
+let html='',txt='';Object.keys(L).forEach(g=>{html+='<p class="k" style="letter-spacing:.2em;margin-top:12px">'+g+'</p><ul class="l">'+L[g].map((x,i)=>'<li><label style="flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14px;color:#1f2d3a;min-height:32px"><input type="checkbox" style="width:20px;min-height:20px;height:20px">'+(x[0]>1?x[0]+' ':'')+x[1]+'</label></li>').join('')+'</ul>';txt+=g.toUpperCase()+'\n'+L[g].map(x=>'[ ] '+(x[0]>1?x[0]+' ':'')+x[1]).join('\n')+'\n\n'});
+$('res').hidden=false;$('copy').hidden=false;$('res').innerHTML='<p class="muted">'+d+' night'+(d>1?'s':'')+(wash?', with laundry':'')+'</p>'+html;window._out=txt.trim()};
+$('copy').onclick=()=>copyText(window._out,$('t'));</script></body></html>

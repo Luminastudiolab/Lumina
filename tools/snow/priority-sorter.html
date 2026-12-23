@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Priority Sorter · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#4a6a88}
+input[type=checkbox]{accent-color:#4a6a88}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#1f2d3a;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f6fafd 0%,#edf4fa 60%,#e3edf6 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#d6e6f3 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#6b86a0;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#4a6a88}
+.sub{font-size:13px;line-height:1.6;color:#4f6a82;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#617c95}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#1f2d3a;background:#fbfdff;border:1px solid #cddcea;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #d5e2ee;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#4a6a88;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b86a0;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#33495d;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#5d8fb8}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #5d8fb8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#4a6a88;color:#fff}
+button.ghost{background:#fbfdff;color:#3e566c;border:1px solid #cddcea}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fbfdffcc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#4a6a88}
+.muted{font-size:12px;color:#617c95;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#fbfdff;border:1px solid #d5e2ee;color:#3e566c;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#4a6a88;color:#fff;border-color:#4a6a88}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#6b86a0;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#4a6a88;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.w{background:linear-gradient(160deg,#f6fafd 0%,#edf4fa 55%,#e3edf6 100%)!important;border:1px solid #e0ebf5}
+.w:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,#fff 0 1.1px,transparent 1.8px),radial-gradient(circle,#ffffffcc 0 2.2px,transparent 3px);background-size:97px 89px,61px 57px,143px 131px;background-position:12px 9px,37px 41px,70px 20px}
+.w>*{position:relative;z-index:1}
+.k:before{content:"❄ ";letter-spacing:0}
+</style></head><body><main class="w"><p class="k">Clear Sky Task List · tool</p><h1>Priority <i>sorter</i></h1><p class="sub">Write your tasks, one per line. Mark which are important and which are urgent, and see what to do first.</p><div class="grid" style="grid-template-columns:1fr"><label for="tasks">Your tasks<textarea id="tasks" placeholder="Pay the electricity bill&#10;Plan next week&#10;Reply to emails"></textarea></label></div>
+<div class="row"><button id="go">Sort my tasks</button></div>
+<div id="list" class="out" hidden></div>
+<div id="res" class="out" hidden></div>
+<div class="row"><button class="ghost" id="copy" hidden>Copy result</button><span class="toast" id="t" role="status"></span></div><details class="ideas"><summary>Need ideas? · 28</summary><div class="ig"><p>Tap to add common tasks</p><div class="row"><button type="button" class="chip" data-add="tasks" data-v="Pay bills">Pay bills</button><button type="button" class="chip" data-add="tasks" data-v="Reply to emails">Reply to emails</button><button type="button" class="chip" data-add="tasks" data-v="Book a doctor’s appointment">Book a doctor’s appointment</button><button type="button" class="chip" data-add="tasks" data-v="Plan next week">Plan next week</button><button type="button" class="chip" data-add="tasks" data-v="Grocery shopping">Grocery shopping</button><button type="button" class="chip" data-add="tasks" data-v="Clean the kitchen">Clean the kitchen</button><button type="button" class="chip" data-add="tasks" data-v="Call mum">Call mum</button><button type="button" class="chip" data-add="tasks" data-v="Finish the report">Finish the report</button><button type="button" class="chip" data-add="tasks" data-v="Renew my ID">Renew my ID</button><button type="button" class="chip" data-add="tasks" data-v="Back up my phone">Back up my phone</button><button type="button" class="chip" data-add="tasks" data-v="Return a parcel">Return a parcel</button><button type="button" class="chip" data-add="tasks" data-v="Exercise 30 minutes">Exercise 30 minutes</button><button type="button" class="chip" data-add="tasks" data-v="Read 20 pages">Read 20 pages</button><button type="button" class="chip" data-add="tasks" data-v="Update my CV">Update my CV</button><button type="button" class="chip" data-add="tasks" data-v="Cancel unused subscriptions">Cancel unused subscriptions</button><button type="button" class="chip" data-add="tasks" data-v="Meal prep for the week">Meal prep for the week</button><button type="button" class="chip" data-add="tasks" data-v="Water the plants">Water the plants</button><button type="button" class="chip" data-add="tasks" data-v="Do the laundry">Do the laundry</button><button type="button" class="chip" data-add="tasks" data-v="Plan a birthday gift">Plan a birthday gift</button><button type="button" class="chip" data-add="tasks" data-v="Organise my desk">Organise my desk</button></div></div><div class="ig"><p>How to decide</p><ul><li>Important = it moves a goal, your health, money or relationships forward.</li><li>Urgent = it has a deadline in the next day or two.</li><li>Do now: no more than three a day.</li><li>Schedule: give each one a date in the Clear Sky Task List.</li><li>Keep it short: set a 10-minute timer, or ask someone to help.</li><li>Let it go: delete it or park it in Someday without guilt.</li><li>Review this list every Sunday, not every hour.</li><li>If everything feels urgent, nothing is. Pick one.</li></ul></div></details><p class="note">Nothing you type here is saved or sent anywhere. Copy what you want to keep into your planner.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+let items=[];
+$('go').onclick=()=>{const old={};items.forEach(i=>old[i.n]=i);items=$('tasks').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,30).map(n=>old[n]||{n,i:false,u:false});draw()};
+function draw(){if(!items.length){$('list').hidden=true;$('res').hidden=true;$('copy').hidden=true;return}
+$('list').hidden=false;$('list').innerHTML='<p class="muted">Tap to mark each task</p><ul class="l">'+items.map((t,k)=>'<li style="flex-wrap:wrap;align-items:center"><span style="flex:1;min-width:160px">'+esc(t.n)+'</span><span style="display:flex;gap:8px"><button class="chip" aria-pressed="'+t.i+'" data-k="'+k+'" data-f="i">Important</button><button class="chip" aria-pressed="'+t.u+'" data-k="'+k+'" data-f="u">Urgent</button></span></li>').join('')+'</ul>';
+$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=items[b.dataset.k];t[b.dataset.f]=!t[b.dataset.f];draw()});
+const Q=[['Do now','Important and urgent',t=>t.i&&t.u],['Schedule','Important, not urgent',t=>t.i&&!t.u],['Keep it short','Urgent, not important: do it fast or ask for help',t=>!t.i&&t.u],['Let it go','Neither: drop it or move it to someday',t=>!t.i&&!t.u]];
+$('res').hidden=false;$('copy').hidden=false;
+$('res').innerHTML='<div class="grid" style="margin-top:0">'+Q.map(q=>{const l=items.filter(q[2]);return '<div><p class="k" style="letter-spacing:.2em">'+q[0]+' · '+l.length+'</p><p class="muted">'+q[1]+'</p><ul class="l">'+(l.length?l.map(t=>'<li>• '+esc(t.n)+'</li>').join(''):'<li class="muted">Nothing here</li>')+'</ul></div>'}).join('')+'</div>';
+window._out=Q.map(q=>q[0].toUpperCase()+'\n'+(items.filter(q[2]).map(t=>'- '+t.n).join('\n')||'- (none)')).join('\n\n')}
+$('copy').onclick=()=>copyText(window._out,$('t'));</script></body></html>

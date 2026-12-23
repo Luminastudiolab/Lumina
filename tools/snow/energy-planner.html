@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Energy Planner · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#4a6a88}
+input[type=checkbox]{accent-color:#4a6a88}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#1f2d3a;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f6fafd 0%,#edf4fa 60%,#e3edf6 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#d6e6f3 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#6b86a0;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#4a6a88}
+.sub{font-size:13px;line-height:1.6;color:#4f6a82;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#617c95}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#1f2d3a;background:#fbfdff;border:1px solid #cddcea;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #d5e2ee;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#4a6a88;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b86a0;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#33495d;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#5d8fb8}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #5d8fb8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#4a6a88;color:#fff}
+button.ghost{background:#fbfdff;color:#3e566c;border:1px solid #cddcea}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fbfdffcc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#4a6a88}
+.muted{font-size:12px;color:#617c95;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#fbfdff;border:1px solid #d5e2ee;color:#3e566c;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#4a6a88;color:#fff;border-color:#4a6a88}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#6b86a0;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#4a6a88;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.w{background:linear-gradient(160deg,#f6fafd 0%,#edf4fa 55%,#e3edf6 100%)!important;border:1px solid #e0ebf5}
+.w:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,#fff 0 1.1px,transparent 1.8px),radial-gradient(circle,#ffffffcc 0 2.2px,transparent 3px);background-size:97px 89px,61px 57px,143px 131px;background-position:12px 9px,37px 41px,70px 20px}
+.w>*{position:relative;z-index:1}
+.k:before{content:"❄ ";letter-spacing:0}
+</style></head><body><main class="w"><p class="k">Frost Desk · tool</p><h1>Energy <i>planner</i></h1><p class="sub">Tell it when you wake up and go to sleep. It suggests when to do deep work, easy tasks and rest, as a starting point you can adjust.</p><div class="grid"><label for="wake">Wake up<input id="wake" type="time" value="07:00"></label><label for="bed">Go to sleep<input id="bed" type="time" value="23:00"></label>
+<label for="type">You feel sharpest<select id="type"><option value="0">In the morning</option><option value="1" selected>Late morning</option><option value="2">In the afternoon or evening</option></select></label></div>
+<div class="row"><button id="go">Plan my day</button></div><div id="res" class="out" hidden></div>
+<div class="row"><button class="ghost" id="copy" hidden>Copy plan</button><span class="toast" id="t" role="status"></span></div><details class="ideas"><summary>Ideas for each block · 30</summary><div class="ig"><p>Deep work ideas</p><ul><li>Write the report or essay</li><li>Study a hard topic</li><li>Plan a project step by step</li><li>Design or create something</li><li>Do your budget review</li><li>Learn a new skill</li><li>Solve the problem you keep avoiding</li><li>Write content for the week</li></ul></div><div class="ig"><p>Easy task ideas</p><ul><li>Reply to emails and messages</li><li>Pay bills and admin</li><li>Tidy your desk</li><li>Make phone calls</li><li>Errands and shopping</li><li>Update your to-do list</li><li>File documents</li><li>Schedule appointments</li></ul></div><div class="ig"><p>Energy boosters</p><ul><li>A 10-minute walk outside</li><li>A glass of water</li><li>Open the window for fresh air</li><li>Stretch for five minutes</li><li>Step away from screens</li><li>A short power nap (under 20 minutes)</li><li>A protein snack</li><li>Music for one song, then back to work</li></ul></div><div class="ig"><p>Wind-down ideas</p><ul><li>Write tomorrow’s top 3</li><li>Dim the lights</li><li>Read a few pages</li><li>Prepare clothes for tomorrow</li><li>Phone on charge outside the bedroom</li><li>A warm shower</li></ul></div></details><p class="note">Nothing you type here is saved or sent anywhere. Copy what you want to keep into your planner.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+function m(v){const[a,b]=v.split(':').map(Number);return a*60+b}
+function f(x){x=((x%1440)+1440)%1440;const h=Math.floor(x/60),mi=x%60;return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')}
+$('go').onclick=()=>{const w=m($('wake').value),b0=m($('bed').value);let b=b0<=w?b0+1440:b0;const awake=b-w;
+if(awake<8*60){$('res').hidden=false;$('copy').hidden=true;$('res').innerHTML='<p class="muted">Those times give you less than 8 hours awake. Check the times and try again.</p>';return}
+const sh=[[60,180],[150,270],[360,480]][$('type').value];
+const ez=Math.min(90,sh[0]-30);const blocks=[['Ease in',w,w+ez,'Water, light, a calm start. No hard tasks yet.'],['Easy tasks',w+ez,w+sh[0]-30,'Emails, errands and admin while your focus warms up.'],['Plan the day',w+sh[0]-30,w+sh[0],'Pick today’s three priorities.'],['Deep work',w+sh[0],w+sh[1],'Your best focus. Do the hardest, most important task.'],['Easy tasks',w+sh[1],w+sh[1]+120,'Emails, calls, errands, admin.'],['Second wind',w+sh[1]+180,w+sh[1]+270,'Good for creative work, meetings or learning.'],['Wind down',b-60,b,'Screens off, tomorrow’s list, then rest.']].filter(x=>x[2]<=b&&x[1]<x[2]);
+$('res').hidden=false;$('copy').hidden=false;
+$('res').innerHTML='<ul class="l">'+blocks.map(x=>'<li><span style="min-width:120px;color:#4a6a88">'+f(x[1])+'–'+f(x[2])+'</span><span><b style="font-weight:600">'+x[0]+'</b><br><span class="muted">'+x[3]+'</span></span></li>').join('')+'</ul><p class="muted" style="margin-top:10px">Everyone is different. Track your energy for a week and move the blocks to fit you.</p>';
+window._out=blocks.map(x=>f(x[1])+'–'+f(x[2])+'  '+x[0]+': '+x[3]).join('\n')};
+$('copy').onclick=()=>copyText(window._out,$('t'));</script></body></html>

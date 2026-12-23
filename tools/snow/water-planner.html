@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Water Planner · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#4a6a88}
+input[type=checkbox]{accent-color:#4a6a88}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#1f2d3a;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f6fafd 0%,#edf4fa 60%,#e3edf6 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#d6e6f3 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#6b86a0;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#4a6a88}
+.sub{font-size:13px;line-height:1.6;color:#4f6a82;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#617c95}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#1f2d3a;background:#fbfdff;border:1px solid #cddcea;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #d5e2ee;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#4a6a88;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b86a0;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#33495d;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#5d8fb8}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #5d8fb8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#4a6a88;color:#fff}
+button.ghost{background:#fbfdff;color:#3e566c;border:1px solid #cddcea}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fbfdffcc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#4a6a88}
+.muted{font-size:12px;color:#617c95;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#fbfdff;border:1px solid #d5e2ee;color:#3e566c;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#4a6a88;color:#fff;border-color:#4a6a88}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#6b86a0;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#4a6a88;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.w{background:linear-gradient(160deg,#f6fafd 0%,#edf4fa 55%,#e3edf6 100%)!important;border:1px solid #e0ebf5}
+.w:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,#fff 0 1.1px,transparent 1.8px),radial-gradient(circle,#ffffffcc 0 2.2px,transparent 3px);background-size:97px 89px,61px 57px,143px 131px;background-position:12px 9px,37px 41px,70px 20px}
+.w>*{position:relative;z-index:1}
+.k:before{content:"❄ ";letter-spacing:0}
+</style></head><body><main class="w"><p class="k">Body & Health · tool</p><h1>Water <i>planner</i></h1><p class="sub">Enter your own daily water goal and your glass size. It spreads the glasses evenly across your waking hours.</p><div class="grid"><label for="goal">My daily goal<input id="goal" type="number" min="0" step="0.1" value="2" inputmode="decimal"></label><label for="unit">Unit<select id="unit"><option value="l" selected>litres</option><option value="ml">ml</option><option value="oz">fl oz</option><option value="cup">cups (240 ml)</option></select></label>
+<label for="gl">Glass size (ml)<input id="gl" type="number" min="50" step="10" value="250" inputmode="numeric"></label><label for="wake">Wake up<input id="wake" type="time" value="07:00"></label><label for="bed">Go to sleep<input id="bed" type="time" value="23:00"></label></div>
+<div class="row"><button id="go">Plan my day</button></div><div id="res" class="out" hidden></div>
+<div class="row"><button class="ghost" id="copy" hidden>Copy schedule</button><span class="toast" id="t" role="status"></span></div><details class="ideas"><summary>Easy ways to drink more · 10</summary><div class="ig"><p>Ideas</p><ul><li>Keep a bottle where you can see it</li><li>A glass of water when you wake up</li><li>A glass with every meal</li><li>Add lemon, mint or cucumber</li><li>Use a straw or a bottle you love</li><li>Drink one glass after each bathroom break</li><li>Herbal tea counts towards your fluids</li><li>Set your glasses as phone reminders</li><li>Eat water-rich food: cucumber, watermelon, oranges</li><li>Swap one fizzy drink a day for water</li></ul></div></details><p class="note">This is a planning aid, not medical advice. Use the goal that you or your doctor have set. Nothing is saved.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+function m(v){const[a,b]=v.split(':').map(Number);return a*60+b}function f(x){x=((x%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+$('go').onclick=()=>{const k={l:1000,ml:1,oz:29.57,cup:240}[$('unit').value],ml=(+$('goal').value)*k,g=+$('gl').value,w=m($('wake').value);let b=m($('bed').value);if(b<=w)b+=1440;
+$('res').hidden=false;if(!(ml>0&&g>0)){$('copy').hidden=true;$('res').innerHTML='<p class="muted">Enter your goal and glass size.</p>';return}
+const n=Math.ceil(ml/g),start=w+30,end=b-60,span=Math.max(0,end-start),times=[...Array(n)].map((_,i)=>Math.round(start+(n===1?0:span*i/(n-1))));
+$('copy').hidden=false;$('res').innerHTML='<p class="big">'+n+' <i>glasses</i></p><p class="muted">'+Math.round(ml)+' ml in '+g+' ml glasses, about one every '+(n>1?Math.round(span/(n-1)):0)+' minutes</p><div class="row" style="margin-top:10px">'+times.map(x=>'<span class="chip" style="cursor:default">'+f(x)+'</span>').join('')+'</div>';
+window._out='Water plan: '+n+' glasses of '+g+' ml\n'+times.map(f).join(', ')};
+$('copy').onclick=()=>copyText(window._out,$('t'));</script></body></html>

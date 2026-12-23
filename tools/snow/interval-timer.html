@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interval Timer · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#4a6a88}
+input[type=checkbox]{accent-color:#4a6a88}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#1f2d3a;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f6fafd 0%,#edf4fa 60%,#e3edf6 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#d6e6f3 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#6b86a0;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#4a6a88}
+.sub{font-size:13px;line-height:1.6;color:#4f6a82;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#617c95}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#1f2d3a;background:#fbfdff;border:1px solid #cddcea;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #d5e2ee;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#4a6a88;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b86a0;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#33495d;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#5d8fb8}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #5d8fb8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#4a6a88;color:#fff}
+button.ghost{background:#fbfdff;color:#3e566c;border:1px solid #cddcea}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fbfdffcc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#4a6a88}
+.muted{font-size:12px;color:#617c95;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#fbfdff;border:1px solid #d5e2ee;color:#3e566c;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#4a6a88;color:#fff;border-color:#4a6a88}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#6b86a0;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#4a6a88;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.w{background:linear-gradient(160deg,#f6fafd 0%,#edf4fa 55%,#e3edf6 100%)!important;border:1px solid #e0ebf5}
+.w:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,#fff 0 1.1px,transparent 1.8px),radial-gradient(circle,#ffffffcc 0 2.2px,transparent 3px);background-size:97px 89px,61px 57px,143px 131px;background-position:12px 9px,37px 41px,70px 20px}
+.w>*{position:relative;z-index:1}
+.k:before{content:"❄ ";letter-spacing:0}
+</style></head><body><main class="w"><p class="k">Alpine Fitness · tool</p><h1>Interval <i>timer</i></h1><p class="sub">Set your work time, rest time and rounds. A short sound plays when each part starts.</p><div class="grid"><label for="wk">Work (seconds)<input id="wk" type="number" min="5" value="40" inputmode="numeric"></label><label for="rt">Rest (seconds)<input id="rt" type="number" min="0" value="20" inputmode="numeric"></label><label for="rd">Rounds<input id="rd" type="number" min="1" value="8" inputmode="numeric"></label></div>
+<div class="out" style="text-align:center"><p class="k" id="ph">Ready</p><p class="big" id="clock" style="font-size:72px;line-height:1.1">0:10</p><p class="muted" id="info">10 second warm-up, then round 1</p></div>
+<div class="row" style="justify-content:center"><button id="st">Start</button><button class="ghost" id="rs">Reset</button><button class="ghost" id="snd" aria-pressed="true">Sound on</button></div><details class="ideas"><summary>Workout ideas · 23</summary><div class="ig"><p>Tap a preset</p><div class="row"><button type="button" class="chip" data-fill="{&quot;wk&quot;: &quot;30&quot;, &quot;rt&quot;: &quot;30&quot;, &quot;rd&quot;: &quot;6&quot;}">Beginner 30/30 × 6</button><button type="button" class="chip" data-fill="{&quot;wk&quot;: &quot;20&quot;, &quot;rt&quot;: &quot;10&quot;, &quot;rd&quot;: &quot;8&quot;}">Tabata 20/10 × 8</button><button type="button" class="chip" data-fill="{&quot;wk&quot;: &quot;40&quot;, &quot;rt&quot;: &quot;20&quot;, &quot;rd&quot;: &quot;10&quot;}">HIIT 40/20 × 10</button><button type="button" class="chip" data-fill="{&quot;wk&quot;: &quot;45&quot;, &quot;rt&quot;: &quot;15&quot;, &quot;rd&quot;: &quot;12&quot;}">Strength 45/15 × 12</button><button type="button" class="chip" data-fill="{&quot;wk&quot;: &quot;30&quot;, &quot;rt&quot;: &quot;15&quot;, &quot;rd&quot;: &quot;8&quot;}">Core 30/15 × 8</button><button type="button" class="chip" data-fill="{&quot;wk&quot;: &quot;60&quot;, &quot;rt&quot;: &quot;10&quot;, &quot;rd&quot;: &quot;8&quot;}">Stretch 60/10 × 8</button><button type="button" class="chip" data-fill="{&quot;wk&quot;: &quot;60&quot;, &quot;rt&quot;: &quot;120&quot;, &quot;rd&quot;: &quot;6&quot;}">Walk–jog 60/120 × 6</button><button type="button" class="chip" data-fill="{&quot;wk&quot;: &quot;30&quot;, &quot;rt&quot;: &quot;30&quot;, &quot;rd&quot;: &quot;5&quot;}">Plank challenge 30/30 × 5</button></div></div><div class="ig"><p>Moves with no equipment</p><ul><li>Squats</li><li>Lunges</li><li>Push-ups (or on knees)</li><li>Glute bridges</li><li>Mountain climbers</li><li>Plank</li><li>Jumping jacks</li><li>High knees</li><li>Side plank</li><li>Wall sit</li><li>Step-ups on a stair</li><li>Calf raises</li></ul></div><div class="ig"><p>Good to know</p><ul><li>Warm up for 5 minutes first.</li><li>Choose moves that feel right for your body. Stop if anything hurts.</li><li>Log the session in Alpine Fitness.</li></ul></div></details><p class="note">Nothing is saved. Log your session in Alpine Fitness when you finish.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+let ctx=null,sound=true,iv=null,run=false,phase='prep',left=10,round=1;
+function beep(f,d){if(!sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.start();o.stop(ctx.currentTime+d)}catch(e){}}
+function cfg(){return{w:Math.max(5,+$('wk').value||40),r:Math.max(0,+$('rt').value||0),n:Math.max(1,+$('rd').value||1)}}
+function show(){const c=cfg();$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+$('ph').textContent={prep:'Get ready',work:'Work',rest:'Rest',done:'Done'}[phase];$('info').textContent=phase==='done'?'Great work. Log it in Alpine Fitness.':'Round '+round+' of '+c.n}
+function step(){left--;if(left>0){if(left<=3)beep(600,.12);show();return}const c=cfg();
+if(phase==='prep'){phase='work';left=c.w;beep(900,.35)}
+else if(phase==='work'){if(round>=c.n){phase='done';left=0;stop();beep(1200,.6);show();return}if(c.r>0){phase='rest';left=c.r;beep(500,.35)}else{round++;left=c.w;beep(900,.35)}}
+else if(phase==='rest'){round++;phase='work';left=c.w;beep(900,.35)}
+show()}
+function stop(){clearInterval(iv);iv=null;run=false;$('st').textContent=phase==='done'?'Start again':'Resume'}
+$('st').onclick=()=>{if(run){stop();return}if(phase==='done'){reset()}run=true;$('st').textContent='Pause';beep(700,.05);iv=setInterval(step,1000)};
+function reset(){clearInterval(iv);iv=null;run=false;phase='prep';left=10;round=1;$('st').textContent='Start';show()}
+$('rs').onclick=reset;$('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);$('snd').textContent=sound?'Sound on':'Sound off'};
+['wk','rt','rd'].forEach(i=>$(i).oninput=()=>{if(!run&&phase==='prep')show()});show();</script></body></html>

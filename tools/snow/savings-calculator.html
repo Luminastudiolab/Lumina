@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Savings Calculator · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#4a6a88}
+input[type=checkbox]{accent-color:#4a6a88}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#1f2d3a;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f6fafd 0%,#edf4fa 60%,#e3edf6 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#d6e6f3 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#6b86a0;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#4a6a88}
+.sub{font-size:13px;line-height:1.6;color:#4f6a82;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#617c95}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#1f2d3a;background:#fbfdff;border:1px solid #cddcea;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #d5e2ee;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#4a6a88;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b86a0;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#33495d;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#5d8fb8}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #5d8fb8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#4a6a88;color:#fff}
+button.ghost{background:#fbfdff;color:#3e566c;border:1px solid #cddcea}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#fbfdffcc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#4a6a88}
+.muted{font-size:12px;color:#617c95;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#fbfdff;border:1px solid #d5e2ee;color:#3e566c;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#4a6a88;color:#fff;border-color:#4a6a88}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#6b86a0;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#4a6a88;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.w{background:linear-gradient(160deg,#f6fafd 0%,#edf4fa 55%,#e3edf6 100%)!important;border:1px solid #e0ebf5}
+.w:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,#fff 0 1.1px,transparent 1.8px),radial-gradient(circle,#ffffffcc 0 2.2px,transparent 3px);background-size:97px 89px,61px 57px,143px 131px;background-position:12px 9px,37px 41px,70px 20px}
+.w>*{position:relative;z-index:1}
+.k:before{content:"❄ ";letter-spacing:0}
+</style></head><body><main class="w"><p class="k">Snowball Money · tool</p><h1>Savings <i>calculator</i></h1><p class="sub">See how much to save each month to reach a goal by a date, or how long it takes at the amount you can save.</p><div class="row" role="group" aria-label="Mode"><button class="chip" aria-pressed="true" id="m1">I have a date</button><button class="chip" aria-pressed="false" id="m2">I have a monthly amount</button></div>
+<div class="grid"><label for="cur">Currency<select id="cur"><option>$</option><option>€</option><option>£</option><option>SAR</option><option>AED</option></select></label>
+<label for="goal">Goal amount<input id="goal" type="number" min="0" value="5000" inputmode="decimal"></label><label for="have">Saved so far<input id="have" type="number" min="0" value="500" inputmode="decimal"></label>
+<label for="date" id="ld">Reach it by<input id="date" type="date"></label><label for="mon" id="lm" hidden>I can save each month<input id="mon" type="number" min="0" value="300" inputmode="decimal"></label></div>
+<div class="row"><button id="go">Calculate</button></div><div id="res" class="out" hidden></div>
+<div class="row"><button class="ghost" id="copy" hidden>Copy</button><span class="toast" id="t" role="status"></span></div><details class="ideas"><summary>Goal ideas & ways to save · 18</summary><div class="ig"><p>Tap a goal (amounts are examples)</p><div class="row"><button type="button" class="chip" data-fill="{&quot;goal&quot;: &quot;3000&quot;, &quot;have&quot;: &quot;0&quot;}">Emergency fund</button><button type="button" class="chip" data-fill="{&quot;goal&quot;: &quot;2000&quot;, &quot;have&quot;: &quot;200&quot;}">Holiday</button><button type="button" class="chip" data-fill="{&quot;goal&quot;: &quot;1500&quot;, &quot;have&quot;: &quot;300&quot;}">New laptop</button><button type="button" class="chip" data-fill="{&quot;goal&quot;: &quot;10000&quot;, &quot;have&quot;: &quot;1000&quot;}">Wedding or big event</button><button type="button" class="chip" data-fill="{&quot;goal&quot;: &quot;5000&quot;, &quot;have&quot;: &quot;500&quot;}">Car deposit</button><button type="button" class="chip" data-fill="{&quot;goal&quot;: &quot;1200&quot;, &quot;have&quot;: &quot;0&quot;}">Course or education</button><button type="button" class="chip" data-fill="{&quot;goal&quot;: &quot;20000&quot;, &quot;have&quot;: &quot;2000&quot;}">Home deposit</button><button type="button" class="chip" data-fill="{&quot;goal&quot;: &quot;600&quot;, &quot;have&quot;: &quot;0&quot;}">Gift fund for the year</button></div></div><div class="ig"><p>Ways to save</p><ul><li>Move money to savings on payday, before spending</li><li>Cancel one subscription you don’t use</li><li>Wait 48 hours before buying non-essentials</li><li>Plan meals and shop with a list</li><li>Take lunch from home twice a week</li><li>Sell things you no longer use</li><li>Round up purchases into savings</li><li>Do a no-spend weekend once a month</li><li>Compare phone and internet plans once a year</li><li>Put small windfalls straight into savings</li></ul></div></details><p class="note">A simple planning aid, not financial advice. Nothing you type is saved or sent anywhere.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+let mode=1;const td=new Date();td.setHours(0,0,0,0);const dflt=new Date(td.getFullYear()+1,td.getMonth(),1);$('date').value=dflt.toISOString().slice(0,10);
+function setM(n){mode=n;$('m1').setAttribute('aria-pressed',n===1);$('m2').setAttribute('aria-pressed',n===2);$('ld').hidden=n!==1;$('lm').hidden=n!==2}
+$('m1').onclick=()=>setM(1);$('m2').onclick=()=>setM(2);
+function money(x){const c=$('cur').value;const v=x.toLocaleString(undefined,{maximumFractionDigits:0});return c.length>1?v+' '+c:c+v}
+$('go').onclick=()=>{const g=+$('goal').value,h=+$('have').value||0,need=g-h;$('res').hidden=false;
+if(!(g>0)){$('copy').hidden=true;$('res').innerHTML='<p class="muted">Enter a goal amount.</p>';return}
+if(need<=0){$('copy').hidden=true;$('res').innerHTML='<p class="big">You’re already <i>there</i>.</p>';return}
+let html,txt;
+if(mode===1){const d=new Date($('date').value+'T00:00');if(isNaN(d)||d<=td){$('copy').hidden=true;$('res').innerHTML='<p class="muted">Choose a date in the future.</p>';return}
+const months=Math.max(1,(d.getFullYear()-td.getFullYear())*12+(d.getMonth()-td.getMonth())+(d.getDate()>=td.getDate()?0:-1)),weeks=Math.max(1,Math.floor((d-td)/6048e5));
+html='<p class="muted">To save '+money(need)+' more by '+d.toLocaleDateString([], {day:'numeric',month:'long',year:'numeric'})+'</p><p class="big">'+money(Math.ceil(need/months))+' <i>a month</i></p><p class="muted">or about '+money(Math.ceil(need/weeks))+' a week, for '+months+' month'+(months>1?'s':'')+'.</p>';
+txt='Save '+money(Math.ceil(need/months))+' a month for '+months+' months to reach '+money(g)}
+else{const m=+$('mon').value;if(!(m>0)){$('copy').hidden=true;$('res').innerHTML='<p class="muted">Enter how much you can save each month.</p>';return}
+const n=Math.ceil(need/m),d=new Date(td.getFullYear(),td.getMonth()+n,td.getDate());
+html='<p class="muted">Saving '+money(m)+' a month</p><p class="big">'+n+' <i>month'+(n>1?'s':'')+'</i></p><p class="muted">You reach '+money(g)+' around '+d.toLocaleDateString([], {month:'long',year:'numeric'})+'.</p>';
+txt='Saving '+money(m)+' a month, I reach '+money(g)+' in '+n+' months ('+d.toLocaleDateString([], {month:'long',year:'numeric'})+')'}
+$('copy').hidden=false;$('res').innerHTML=html+'<p class="muted" style="margin-top:8px">Add this goal to Savings Goals in your Snowball Money. Interest and fees are not included.</p>';window._out=txt};
+$('copy').onclick=()=>copyText(window._out,$('t'));</script></body></html>
