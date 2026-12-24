@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Snow · Welcome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:"DM Mono",ui-monospace,Menlo,monospace;color:#eef4fb;overflow:hidden;cursor:pointer;
+    background:radial-gradient(120% 90% at 50% 0%,#3b5a7d 0%,#1d3048 45%,#0e1826 100%);min-height:300px;position:relative}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  #far{opacity:.55;filter:blur(1px)}
+  .moon{position:absolute;top:-120px;left:50%;width:420px;height:420px;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(circle,rgba(220,235,255,.22) 0%,rgba(220,235,255,.06) 40%,transparent 70%);pointer-events:none}
+  .hills{position:absolute;left:0;bottom:0;width:100%;height:34%;pointer-events:none;display:block}
+  .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 18px 40px;gap:10px}
+  .kicker{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:#a9c3de}
+  h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(34px,7vw,64px);line-height:1;letter-spacing:-.01em;
+    text-shadow:0 0 30px rgba(170,205,240,.35)}
+  h1 i{color:#cfe3f7}
+  .date{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#bcd2e8}
+  .quote{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(16px,2.6vw,21px);color:#dce9f6;max-width:560px;min-height:1.4em;transition:opacity .8s}
+  .bar{width:min(360px,80%);height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}
+  .bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#9cc0e4,#f3f8ff);box-shadow:0 0 12px rgba(220,235,255,.8);transition:width 1.6s ease}
+  .meta{font-size:11px;letter-spacing:.14em;color:#a9c3de;text-transform:uppercase}
+  .hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.3em;color:rgba(40,62,90,.75);text-transform:uppercase;z-index:3}
+</style>
+</head>
+<body>
+<div class="moon"></div>
+<canvas id="far"></canvas>
+<svg class="hills" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 190 C180 120 320 170 470 140 C640 105 760 175 920 135 C1040 105 1130 140 1200 125 L1200 300 L0 300Z" fill="#cfdeee" opacity=".16"/>
+  <path d="M0 235 C150 190 300 230 460 205 C640 178 780 236 960 200 C1080 178 1150 205 1200 196 L1200 300 L0 300Z" fill="#e8f0f8" opacity=".28"/>
+  <path d="M0 270 C200 245 380 275 600 258 C820 242 1000 276 1200 258 L1200 300 L0 300Z" fill="#f6f9fd" opacity=".55"/>
+  <g fill="#0f1b2a" opacity=".55">
+    <path d="M110 232 l14 -40 l14 40z M118 214 l6 -18 l6 18z"/><path d="M150 238 l10 -30 l10 30z"/>
+    <path d="M1040 226 l16 -46 l16 46z"/><path d="M1080 234 l11 -32 l11 32z"/><path d="M1010 238 l9 -26 l9 26z"/>
+  </g>
+</svg>
+<canvas id="near"></canvas>
+<div class="wrap">
+  <div class="kicker">❄ first snow life planner</div>
+  <h1 id="greet">Good <i>evening</i></h1>
+  <div class="date" id="date"></div>
+  <div class="quote" id="quote"></div>
+  <div class="bar"><span id="prog"></span></div>
+  <div class="meta" id="meta"></div>
+</div>
+<div class="hint">tap anywhere to shake the snow</div>
+<script>
+(function(){
+  var now=new Date(), h=now.getHours();
+  var part=h<5?'night':h<12?'morning':h<17?'afternoon':h<21?'evening':'night';
+  document.getElementById('greet').innerHTML='Good <i>'+part+'</i>';
+  document.getElementById('date').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  var Q=["Small steps in the snow still leave footprints.","You don't have to see the whole path. Just the next step.",
+    "Slow is still moving.","Rest is part of the plan.","Make today a little lighter than yesterday.",
+    "Begin again, as many times as it takes.","Quiet progress is still progress.","Be gentle with yourself. You're doing better than you think.",
+    "One page, one glass of water, one walk. That's a good day.","Fresh snow, fresh start."];
+  var start=new Date(now.getFullYear(),0,1), dayN=Math.floor((now-start)/864e5)+1;
+  var qi=dayN%Q.length, qEl=document.getElementById('quote'); qEl.textContent='\u201C'+Q[qi]+'\u201D';
+  setInterval(function(){qEl.style.opacity=0;setTimeout(function(){qi=(qi+1)%Q.length;qEl.textContent='\u201C'+Q[qi]+'\u201D';qEl.style.opacity=1;},800);},9000);
+  var yEnd=new Date(now.getFullYear()+1,0,1), total=(yEnd-start)/864e5, pct=Math.min(100,(now-start)/(yEnd-start)*100);
+  var left=Math.ceil((yEnd-now)/864e5);
+  document.getElementById('meta').textContent='day '+dayN+' of '+Math.round(total)+' \u00b7 '+pct.toFixed(1)+'% of '+now.getFullYear()+' \u00b7 '+left+(left===1?' day':' days')+' to '+(now.getFullYear()+1);
+  setTimeout(function(){document.getElementById('prog').style.width=pct+'%';},300);
+
+  function layer(id,count,minR,maxR,speed,alpha){
+    var c=document.getElementById(id),x=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W,H,f=[];
+    function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+    size();window.addEventListener('resize',size);
+    for(var i=0;i<count;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:minR+Math.random()*(maxR-minR),v:speed*(.6+Math.random()*.8),w:Math.random()*6.28,vx:0,vy:0});
+    return {f:f,draw:function(boost){x.clearRect(0,0,W,H);
+      for(var i=0;i<f.length;i++){var p=f[i];p.w+=.012;p.vx*=.96;p.vy*=.96;
+        p.x+=Math.sin(p.w)*.35+p.vx;p.y+=p.v+p.vy;
+        if(p.y>H+6){p.y=-6;p.x=Math.random()*W;} if(p.x<-6)p.x=W+6; if(p.x>W+6)p.x=-6;
+        var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*2.2);g.addColorStop(0,'rgba(255,255,255,'+alpha+')');g.addColorStop(1,'rgba(255,255,255,0)');
+        x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*2.2,0,6.283);x.fill();}
+    },shake:function(cx,cy){for(var i=0;i<f.length;i++){var p=f[i],dx=p.x-cx,dy=p.y-cy,d=Math.sqrt(dx*dx+dy*dy)+30;
+        p.vx+=dx/d*(6+Math.random()*6);p.vy+=dy/d*(6+Math.random()*6)-3;}}};
+  }
+  var far=layer('far',90,.6,1.6,.35,.7), near=layer('near',55,1.4,3.4,.9,.95);
+  (function loop(){far.draw();near.draw();requestAnimationFrame(loop);})();
+  document.addEventListener('click',function(e){far.shake(e.clientX,e.clientY);near.shake(e.clientX,e.clientY);});
+})();
+</script>
+</body>
+</html>
