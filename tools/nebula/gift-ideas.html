@@ -83,6 +83,12 @@ button.ghost,.chip{background:linear-gradient(180deg,#f6f7f8,#dfe2e5)!important;
 .ig li:before{color:#6a6e74!important}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #6a6e74!important}
 a{color:#1b1c1f!important}
+
+/* compact: scroll inside the card */
+html,body{height:100%;margin:0!important}
+body{padding:0!important;overflow:hidden}
+.w{height:100vh;box-sizing:border-box;overflow-y:auto;margin:0!important;max-width:none!important}
+.w::-webkit-scrollbar{width:6px}.w::-webkit-scrollbar-thumb{background:#9ea2a8;border-radius:6px}
 </style></head><body><main class="w"><p class="k">Birthdays &amp; Gifts · tool</p><h1>Gift <i>ideas</i></h1><p class="sub">Choose what they love and your budget, and get three ideas to start from.</p><div class="grid"><label for="in">They love<select id="in"><option value="books">Books & reading</option><option value="cook">Cooking & food</option><option value="fit">Fitness & outdoors</option><option value="beauty">Beauty & self-care</option><option value="tech">Tech & gadgets</option><option value="travel">Travel</option><option value="home">Home & plants</option><option value="art">Art & making things</option></select></label>
 <label for="bd">Budget<select id="bd"><option value="0">Small</option><option value="1" selected>Medium</option><option value="2">Special</option></select></label></div>
 <div class="row"><button id="go">Give me ideas</button></div><div id="res" class="out" hidden></div>
