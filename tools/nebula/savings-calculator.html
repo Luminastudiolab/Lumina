@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Savings Calculator · Nebula · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Savings Calculator · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 input[type=range]{accent-color:#626365}
 input[type=checkbox]{accent-color:#626365}
@@ -83,7 +83,7 @@ button.ghost,.chip{background:linear-gradient(180deg,#f6f7f8,#dfe2e5)!important;
 .ig li:before{color:#6a6e74!important}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #6a6e74!important}
 a{color:#1b1c1f!important}
-</style></head><body><main class="w"><p class="k">Comet Money · tool</p><h1>Savings <i>calculator</i></h1><p class="sub">See how much to save each month to reach a goal by a date, or how long it takes at the amount you can save.</p><div class="row" role="group" aria-label="Mode"><button class="chip" aria-pressed="true" id="m1">I have a date</button><button class="chip" aria-pressed="false" id="m2">I have a monthly amount</button></div>
+</style></head><body><main class="w"><p class="k">Finance · tool</p><h1>Savings <i>calculator</i></h1><p class="sub">See how much to save each month to reach a goal by a date, or how long it takes at the amount you can save.</p><div class="row" role="group" aria-label="Mode"><button class="chip" aria-pressed="true" id="m1">I have a date</button><button class="chip" aria-pressed="false" id="m2">I have a monthly amount</button></div>
 <div class="grid"><label for="cur">Currency<select id="cur"><option>$</option><option>€</option><option>£</option><option>SAR</option><option>AED</option></select></label>
 <label for="goal">Goal amount<input id="goal" type="number" min="0" value="5000" inputmode="decimal"></label><label for="have">Saved so far<input id="have" type="number" min="0" value="500" inputmode="decimal"></label>
 <label for="date" id="ld">Reach it by<input id="date" type="date"></label><label for="mon" id="lm" hidden>I can save each month<input id="mon" type="number" min="0" value="300" inputmode="decimal"></label></div>
@@ -114,5 +114,5 @@ else{const m=+$('mon').value;if(!(m>0)){$('copy').hidden=true;$('res').innerHTML
 const n=Math.ceil(need/m),d=new Date(td.getFullYear(),td.getMonth()+n,td.getDate());
 html='<p class="muted">Saving '+money(m)+' a month</p><p class="big">'+n+' <i>month'+(n>1?'s':'')+'</i></p><p class="muted">You reach '+money(g)+' around '+d.toLocaleDateString([], {month:'long',year:'numeric'})+'.</p>';
 txt='Saving '+money(m)+' a month, I reach '+money(g)+' in '+n+' months ('+d.toLocaleDateString([], {month:'long',year:'numeric'})+')'}
-$('copy').hidden=false;$('res').innerHTML=html+'<p class="muted" style="margin-top:8px">Add this goal to Savings Goals in your Comet Money. Interest and fees are not included.</p>';window._out=txt};
+$('copy').hidden=false;$('res').innerHTML=html+'<p class="muted" style="margin-top:8px">Add this goal to Savings Goals in your Finance. Interest and fees are not included.</p>';window._out=txt};
 $('copy').onclick=()=>copyText(window._out,$('t'));</script></body></html>
