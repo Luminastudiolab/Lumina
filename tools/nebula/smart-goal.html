@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMART Goal Builder · Nebula · Lumina Studio</title><meta name="robots" content="noindex"><style>*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+input[type=range]{accent-color:#626365}
+input[type=checkbox]{accent-color:#626365}
+html,body{background:transparent}
+body{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;color:#2a2a2b;-webkit-text-size-adjust:100%}
+.w{border-radius:22px;padding:24px 26px;background:linear-gradient(120deg,#f5f8fc 0%,#eff1f5 60%,#e8eaed 100%);position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#dfe2e5 0%,rgba(226,213,195,0) 70%);pointer-events:none}
+.k{font-size:11px;letter-spacing:.3em;color:#7f8082;text-transform:uppercase;position:relative}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin-top:6px;position:relative}
+h1 i{color:#626365}
+.sub{font-size:13px;line-height:1.6;color:#636466;margin-top:8px;max-width:640px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px;position:relative;align-items:end}
+.grid>label{min-width:0}
+label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#757678}
+input,select,textarea{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:#2a2a2b;background:#f9fbff;border:1px solid #d6d8db;border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+input::-webkit-datetime-edit{padding:0}
+.ideas{margin-top:18px;border-top:1px solid #dcdee2;padding-top:14px;position:relative}
+.ideas summary{cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#626365;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}
+.ideas summary::-webkit-details-marker{display:none}
+.ideas summary:before{content:"+";font-size:18px;width:18px}
+.ideas[open] summary:before{content:"–"}
+.ig{margin-top:12px}.ig p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7f8082;margin-bottom:8px}
+.ig .row{margin-top:0;gap:8px}
+.ig ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px}
+.ig li{font-size:13px;line-height:1.5;color:#444445;padding-left:14px;position:relative}
+.ig li:before{content:"·";position:absolute;left:2px;color:#838486}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #838486;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;align-items:center}
+button{font:inherit;font-size:13px;letter-spacing:.06em;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;background:#626365;color:#fff}
+button.ghost{background:#f9fbff;color:#505152;border:1px solid #d6d8db}
+button:disabled{opacity:.5;cursor:default}
+.out{margin-top:18px;padding:18px 20px;border-radius:16px;background:#f9fbffcc;position:relative}
+.big{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:34px;line-height:1.15}
+.big i{color:#626365}
+.muted{font-size:12px;color:#757678;line-height:1.6}
+.chip{display:inline-block;font-size:12px;padding:6px 12px;border-radius:20px;background:#f9fbff;border:1px solid #dcdee2;color:#505152;cursor:pointer;min-height:32px}
+.chip[aria-pressed=true]{background:#626365;color:#fff;border-color:#626365}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+ul.l li{font-size:14px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.note{font-size:11px;color:#7f8082;margin-top:14px;line-height:1.6;position:relative}
+.toast{font-size:12px;color:#626365;min-height:16px}
+@media (max-width:520px){.w{padding:20px}h1{font-size:26px}.big{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.w{background:linear-gradient(160deg,#f5f8fc 0%,#eff1f5 55%,#e8eaed 100%)!important;border:1px solid #e5e8eb}
+.w:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,#fff 0 1.1px,transparent 1.8px),radial-gradient(circle,#fbfeffcc 0 2.2px,transparent 3px);background-size:97px 89px,61px 57px,143px 131px;background-position:12px 9px,37px 41px,70px 20px}
+.w>*{position:relative;z-index:1}
+.k:before{content:"✦ ";letter-spacing:0}
+
+/* ---- Nebula steel ---- */
+input[type=range],input[type=checkbox]{accent-color:#45484d}
+body{font-family:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif!important;color:#1b1c1f!important}
+.w{background:linear-gradient(174deg,#c7cacf 0%,#eef0f2 24%,#d9dce0 42%,#b8bcc2 68%,#d5d8dc 88%,#c3c7cc 100%)!important;
+ border:1px solid #9fa3a9!important;border-radius:18px!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.25),0 10px 28px rgba(18,20,24,.14)}
+.w:before{display:none!important}
+.w:after{content:""!important;position:absolute;inset:0;pointer-events:none;opacity:.55!important;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.002 0.95' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")!important;background-size:700px 400px!important;background-position:0 0!important}
+.w>*{position:relative;z-index:1}
+.k{color:#3e4146!important;letter-spacing:.34em!important;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.k:before{content:"\2726\00a0\00a0"!important;letter-spacing:0}
+h1{font-family:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif!important;font-weight:500!important;letter-spacing:-.015em!important;color:#1b1c1f!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(0,0,0,.12)}
+h1 i,.big i{font-style:normal!important;color:#54585e!important}
+.big{font-family:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif!important;font-weight:500!important;letter-spacing:-.01em;color:#1b1c1f!important}
+.sub,.muted,.note,label,.ig li,.ig p{color:#3f4247!important}
+label{letter-spacing:.16em!important}
+input,select,textarea{background:linear-gradient(180deg,#fbfbfc,#eceef0)!important;border:1px solid #9ea2a8!important;color:#1b1c1f!important;
+ box-shadow:inset 0 1px 2px rgba(0,0,0,.14),0 1px 0 rgba(255,255,255,.7)!important;border-radius:10px!important}
+button{background:linear-gradient(180deg,#5d6167 0%,#3a3d42 55%,#2a2c30 100%)!important;color:#f2f3f4!important;border:1px solid #1d1f22!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 6px rgba(0,0,0,.22)!important;letter-spacing:.12em!important;text-transform:uppercase;font-size:12px!important;border-radius:10px!important}
+button:hover{background:linear-gradient(180deg,#6a6e74 0%,#43464b 55%,#2f3135 100%)!important}
+button.ghost,.chip{background:linear-gradient(180deg,#f6f7f8,#dfe2e5)!important;color:#2a2c30!important;border:1px solid #9ea2a8!important;
+ box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.12)!important}
+.chip{border-radius:8px!important;text-transform:none;letter-spacing:.02em!important;font-size:12px!important}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#5d6167,#2a2c30)!important;color:#f2f3f4!important;border-color:#1d1f22!important}
+.out{background:linear-gradient(180deg,rgba(252,252,253,.82),rgba(232,234,237,.82))!important;border:1px solid #a6aab0!important;border-radius:12px!important;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.06)}
+.ideas{border-top:1px solid rgba(0,0,0,.14)!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+.ideas summary,.toast{color:#2f3236!important}
+.ig li:before{color:#6a6e74!important}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #6a6e74!important}
+a{color:#1b1c1f!important}
+</style></head><body><main class="w"><p class="k">Star Goals · tool</p><h1>SMART goal <i>builder</i></h1><p class="sub">Turn a wish into a clear goal: specific, measurable, achievable, relevant and time-bound.</p><div class="grid"><label for="what">I want to<input id="what" placeholder="read more books"></label><label for="meas">I’ll know I did it when<input id="meas" placeholder="I finish 12 books"></label>
+<label for="by">By<input id="by" type="date" value="2027-12-31"></label><label for="why">Because<input id="why" placeholder="I want to learn every day"></label>
+<label for="first">My first small step<input id="first" placeholder="Choose the first book tonight"></label>
+<label for="conf"><span>How sure am I? <span id="cv">7</span>/10</span><input id="conf" type="range" min="1" max="10" value="7" style="padding:0;min-height:44px"></label></div>
+<div class="row"><button id="go">Build my goal</button></div><div id="res" class="out" hidden></div>
+<div class="row"><button class="ghost" id="copy" hidden>Copy goal</button><span class="toast" id="t" role="status"></span></div><details class="ideas"><summary>Goal ideas · 22</summary><div class="ig"><p>Tap to fill</p><div class="row"><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;read more books&quot;, &quot;meas&quot;: &quot;I finish 12 books&quot;, &quot;first&quot;: &quot;Choose the first book tonight&quot;}">Read more books</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;save money&quot;, &quot;meas&quot;: &quot;I have saved 3 months of expenses&quot;, &quot;first&quot;: &quot;Set up an automatic monthly transfer&quot;}">Save money</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;get fitter&quot;, &quot;meas&quot;: &quot;I walk 8,000 steps a day for a month&quot;, &quot;first&quot;: &quot;Walk 15 minutes after lunch today&quot;}">Get fitter</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;learn a language&quot;, &quot;meas&quot;: &quot;I can hold a 10-minute conversation&quot;, &quot;first&quot;: &quot;Do one 10-minute lesson today&quot;}">Learn a language</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;drink more water&quot;, &quot;meas&quot;: &quot;I drink my water goal 6 days a week&quot;, &quot;first&quot;: &quot;Fill a water bottle and keep it on my desk&quot;}">Drink more water</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;grow my business&quot;, &quot;meas&quot;: &quot;I reach 50 customers&quot;, &quot;first&quot;: &quot;List 10 people who might buy&quot;}">Grow my business</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;sleep better&quot;, &quot;meas&quot;: &quot;I sleep 7 hours on most nights&quot;, &quot;first&quot;: &quot;Phone off at 10 pm tonight&quot;}">Sleep better</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;cook at home more&quot;, &quot;meas&quot;: &quot;I cook 4 dinners a week&quot;, &quot;first&quot;: &quot;Plan 4 dinners this Sunday&quot;}">Cook at home more</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;build a morning routine&quot;, &quot;meas&quot;: &quot;I follow my routine 5 days a week&quot;, &quot;first&quot;: &quot;Write the 3 steps of my routine&quot;}">Build a morning routine</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;get organised&quot;, &quot;meas&quot;: &quot;My home has a place for everything&quot;, &quot;first&quot;: &quot;Declutter one drawer today&quot;}">Get organised</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;grow on social media&quot;, &quot;meas&quot;: &quot;I post 3 times a week for 3 months&quot;, &quot;first&quot;: &quot;Plan the first 3 posts&quot;}">Grow on social media</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;learn a new skill&quot;, &quot;meas&quot;: &quot;I finish one complete course&quot;, &quot;first&quot;: &quot;Enrol in the course today&quot;}">Learn a new skill</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;spend less on takeaway&quot;, &quot;meas&quot;: &quot;I spend half of what I spend now&quot;, &quot;first&quot;: &quot;Check last month\u2019s takeaway spending&quot;}">Spend less on takeaway</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;be more present&quot;, &quot;meas&quot;: &quot;I have one phone-free evening a week&quot;, &quot;first&quot;: &quot;Pick this week\u2019s phone-free evening&quot;}">Be more present</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;pay off a debt&quot;, &quot;meas&quot;: &quot;The balance is zero&quot;, &quot;first&quot;: &quot;List every payment and its due date&quot;}">Pay off a debt</button><button type="button" class="chip" data-fill="{&quot;what&quot;: &quot;write every day&quot;, &quot;meas&quot;: &quot;I journal 25 days a month&quot;, &quot;first&quot;: &quot;Write three lines tonight&quot;}">Write every day</button></div></div><div class="ig"><p>Make it SMART</p><ul><li>Specific: say exactly what you will do.</li><li>Measurable: add a number, a count or a finish line.</li><li>Achievable: you should feel at least 7/10 sure.</li><li>Relevant: say why it matters to you.</li><li>Time-bound: give it a date.</li><li>One goal per life area is plenty for a year.</li></ul></div></details><p class="note">Nothing you type here is saved or sent anywhere. Copy what you want to keep into your planner.</p></main><script>function copyText(t,el){const done=()=>{if(el){el.textContent='Copied ✓';setTimeout(()=>el.textContent='',2200)}};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function $(id){return document.getElementById(id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fill],[data-add]');if(!b)return;
+if(b.dataset.fill){const o=JSON.parse(b.dataset.fill);Object.keys(o).forEach(k=>{const el=document.getElementById(k);if(el){el.value=o[k];el.dispatchEvent(new Event('input'));el.dispatchEvent(new Event('change'))}})}
+if(b.dataset.add){const t=document.getElementById(b.dataset.add);t.value=(t.value.trim()?t.value.trim()+'\n':'')+b.dataset.v;}
+if(b.dataset.go!==undefined&&document.getElementById('go'))document.getElementById('go').click();
+const s=document.getElementById(b.dataset.focus||'');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+$('conf').oninput=()=>$('cv').textContent=$('conf').value;
+$('go').onclick=()=>{const w=$('what').value.trim(),ms=$('meas').value.trim(),y=$('why').value.trim(),fs=$('first').value.trim(),c=+$('conf').value,by=new Date($('by').value+'T00:00');
+const miss=[];if(!w)miss.push('what you want');if(!ms)miss.push('how you’ll measure it');if(isNaN(by))miss.push('a date');
+$('res').hidden=false;if(miss.length){$('copy').hidden=true;$('res').innerHTML='<p class="muted">Add '+miss.join(', ')+' to build your goal.</p>';return}
+const ds=by.toLocaleDateString([], {day:'numeric',month:'long',year:'numeric'});
+const g='By '+ds+', I will '+w.replace(/[.]$/,'')+', and I’ll know I did it when '+ms.replace(/[.]$/,'')+'.'+(y?' This matters because '+y.replace(/[.]$/,'')+'.':'');
+const tip=c<7?'You are '+c+'/10 sure. Make the goal a little smaller until you feel at least 7/10.':'Good. '+c+'/10 is a goal you can believe in.';
+$('copy').hidden=false;$('res').innerHTML='<p class="big" style="font-size:26px">'+esc(g)+'</p>'+(fs?'<p class="muted" style="margin-top:10px">First step: '+esc(fs)+'</p>':'')+'<p class="muted" style="margin-top:6px">'+tip+'</p>';
+window._out=g+(fs?'\nFirst step: '+fs:'')};
+$('copy').onclick=()=>copyText(window._out,$('t'));</script></body></html>
