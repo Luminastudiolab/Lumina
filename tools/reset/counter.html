@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>90-Day Reset Counter · Lumina Studio</title><meta name="robots" content="noindex"><style>
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html,body{background:transparent}
+body{font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;color:#EFE7D6;-webkit-text-size-adjust:100%}
+.w{background:#101D3B;padding:26px 28px 22px;position:relative;overflow:hidden;border-radius:4px}
+.w:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(239,231,214,.14) 1.6px,transparent 2px);background-size:26px 26px;pointer-events:none}
+.sp{position:absolute;right:22px;top:18px;width:30px;height:30px}
+.k{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#b9c3dd;position:relative}
+.row{display:flex;align-items:flex-end;gap:22px;margin-top:10px;position:relative;flex-wrap:wrap}
+.n{font-family:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;font-size:96px;line-height:.8;color:#fff}
+.of{font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1.7}
+.of b{font-family:"Didot","Bodoni 72",Georgia,serif;font-weight:400;font-style:italic;font-size:22px;letter-spacing:0;text-transform:none;color:#fff;display:block}
+.bar{height:3px;background:rgba(239,231,214,.22);margin-top:18px;position:relative}.bar i{position:absolute;left:0;top:-1px;height:5px;background:#EFE7D6}
+.ph{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.24em;text-transform:uppercase;margin-top:8px;color:#b9c3dd;position:relative}.ph span.on{color:#fff}
+.map{display:grid;grid-template-columns:repeat(30,1fr);gap:5px;margin-top:18px;position:relative}.map i{aspect-ratio:1;border-radius:50%;background:rgba(239,231,214,.16)}.map i.p{background:#EFE7D6}.map i.t{background:#6F8FE0;box-shadow:0 0 0 3px rgba(111,143,224,.35)}
+.note{margin-top:16px;font-family:"Didot","Bodoni 72",Georgia,serif;font-style:italic;font-size:18px;line-height:1.35;color:#fff;position:relative}
+.foc{margin-top:8px;font-size:12px;line-height:1.6;color:#cfd6e8;position:relative}
+.set{margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:relative;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b9c3dd}
+input[type=date]{background:transparent;border:1px solid rgba(239,231,214,.5);color:#EFE7D6;padding:6px 8px;font:inherit;letter-spacing:.06em;color-scheme:dark}
+button{background:#EFE7D6;color:#101D3B;border:0;padding:7px 14px;font:inherit;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.start{padding:10px 0 4px;position:relative}.start h1{font-family:"Didot","Bodoni 72",Georgia,serif;font-weight:400;font-size:34px;color:#fff;margin:6px 0}
+.start p{font-size:13px;line-height:1.6;color:#cfd6e8;max-width:520px}
+</style></head><body><div class="w">
+<svg class="sp" viewBox="0 0 100 100"><path d="M50 0C53 40 60 47 100 50 60 53 53 60 50 100 47 60 40 53 0 50 40 47 47 40 50 0Z" fill="#EFE7D6"/></svg>
+<div id="intro" class="start" hidden><div class="k">The 90-Day Reset</div><h1>Pick your day one.</h1><p>Choose the date you start. The counter, your phase and the 90-day map update by themselves every day after that.</p></div>
+<div id="main" hidden>
+<div class="k" id="phk">Phase I · Ground</div>
+<div class="row"><div class="n" id="day">1</div><div class="of">of 90 days<b id="left">89 to go</b></div></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="ph"><span id="p1">I · Ground</span><span id="p2">II · Build</span><span id="p3">III · Keep</span></div>
+<div class="map" id="map"></div>
+<div class="note" id="q"></div>
+<div class="foc" id="foc"></div>
+</div>
+<div class="set"><span id="lab">Day one</span><input type="date" id="d"><button id="save">Save</button></div>
+</div>
+<script>
+var KEY='lumina-90-day-reset-start';
+function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function put(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+var Q=["Do it for you, not for them.","Small steps still count.","Never miss twice.","Today is a vote for who you're becoming.","Rest is part of the plan.","Do something today your future self will thank you for.","Dreams don't work unless you do.","Begin again, as many times as it takes.","You don't need a new you. You need a plan.","Show up. Even the 10-minute version counts."];
+var F={1:"Ground: keep habits tiny. The goal this month is showing up, not doing a lot.",2:"Build: add a little more to each habit and protect your best hours.",3:"Keep: make it automatic. Fewer reminders, more routine, and plan what comes after day 90."};
+function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function render(){
+ var s=get(),el=function(i){return document.getElementById(i)};
+ if(!s){el('intro').hidden=false;el('main').hidden=true;el('lab').textContent='Day one';return}
+ el('intro').hidden=true;el('main').hidden=false;el('d').value=s;el('lab').textContent='Started';
+ var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+ var day=Math.round((t-parse(s))/864e5)+1;
+ var map='',i;
+ if(day<1){el('day').textContent='0';el('left').textContent='starts in '+(1-day)+(1-day==1?' day':' days');el('phk').textContent='Getting ready';el('pb').style.width='0%';
+  for(i=0;i<90;i++)map+='<i></i>';el('map').innerHTML=map;el('q').textContent='Get your habits and Day 1 baseline ready.';el('foc').textContent=F[1];return}
+ var done=day>90;var d=Math.min(day,90);
+ var ph=d<=30?1:(d<=60?2:3);
+ el('day').textContent=done?'90':d;
+ el('left').textContent=done?'complete':(90-d==0?'last day':(90-d)+' to go');
+ el('phk').textContent=done?'Reset complete · open Day 90 Results':['','Phase I · Ground','Phase II · Build','Phase III · Keep'][ph]+' · Week '+Math.ceil(d/7);
+ el('pb').style.width=(d/90*100)+'%';
+ for(i=1;i<=3;i++)el('p'+i).className=(i==ph&&!done)?'on':'';
+ for(i=1;i<=90;i++)map+='<i class="'+(i<d||done?'p':(i==d?'t':''))+'"></i>';
+ el('map').innerHTML=map;
+ el('q').textContent=done?'You did 90 days. Compare your Day 1 and Day 90 scores.':Q[(d-1)%Q.length];
+ el('foc').textContent=done?'':F[ph];
+}
+document.getElementById('save').onclick=function(){var v=document.getElementById('d').value;if(v){put(v);render()}};
+render();
+</script></body></html>
